@@ -7,7 +7,7 @@ import {
 } from "../features/trials/contracts";
 import { intervalsOverlap, trialSubjectKey } from "../features/trials/domain";
 
-const legacyDatabaseUuid = "a2222222-e222-3333-4444-555555555555";
+const legacyDatabaseUuid = "10000000-e222-3333-4444-555555555555";
 const otherDatabaseUuid = "b2222222-e222-3333-4444-555555555555";
 
 describe("student edit contract", () => {

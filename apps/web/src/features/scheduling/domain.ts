@@ -92,18 +92,18 @@ export function buildScheduleNotificationText(templateKey: ScheduleNotificationK
   const reason = payload.reason ? ` Причина: ${String(payload.reason)}.` : "";
 
   if (templateKey === "lesson_scheduled") {
-    return `Робокс: ${child}, добавлено занятие ${startsAt}. Группа: ${group}.${reason}`;
+    return `EdCRM: ${child}, добавлено занятие ${startsAt}. Группа: ${group}.${reason}`;
   }
   if (templateKey === "lesson_rescheduled") {
-    return `Робокс: ${child}, занятие перенесено с ${formatDateTime(payload.oldStartsAt)} на ${startsAt}. Группа: ${group}.${reason}`;
+    return `EdCRM: ${child}, занятие перенесено с ${formatDateTime(payload.oldStartsAt)} на ${startsAt}. Группа: ${group}.${reason}`;
   }
   if (templateKey === "lesson_cancelled") {
-    return `Робокс: ${child}, занятие ${startsAt} отменено. Группа: ${group}.${reason}`;
+    return `EdCRM: ${child}, занятие ${startsAt} отменено. Группа: ${group}.${reason}`;
   }
   if (templateKey === "makeup_scheduled") {
-    return `Робокс: ${child}, отработка назначена на ${startsAt}. Группа: ${group}.`;
+    return `EdCRM: ${child}, отработка назначена на ${startsAt}. Группа: ${group}.`;
   }
-  return `Робокс: ${child} отмечен как отсутствующий на занятии ${startsAt}. Группа: ${group}.${reason}`;
+  return `EdCRM: ${child} отмечен как отсутствующий на занятии ${startsAt}. Группа: ${group}.${reason}`;
 }
 
 function isoDate(date: Date) {

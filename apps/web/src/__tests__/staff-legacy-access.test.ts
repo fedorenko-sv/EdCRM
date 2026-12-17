@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { provisionStaffAccessSchema } from "@/app/api/crm/staff/_shared";
 
 const read = (relative: string) => fs.readFileSync(path.resolve(process.cwd(), relative), "utf8");
-const legacyProfileId = "a2222222-e222-3333-4444-555555555555";
+const legacyProfileId = "10000000-e222-3333-4444-555555555555";
 
 describe("legacy staff portal provisioning", () => {
   it("accepts a canonical legacy profile UUID and an independent login email", () => {

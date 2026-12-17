@@ -13,7 +13,7 @@ import type { TrialSubjectInput } from "../features/trials/contracts";
 
 const read = (file: string) =>
   fs.readFileSync(path.resolve(process.cwd(), file), "utf8");
-const leadId = "a2222222-e222-3333-4444-555555555555";
+const leadId = "10000000-e222-3333-4444-555555555555";
 const studentId = "b2222222-e222-3333-4444-555555555555";
 
 afterEach(() => vi.unstubAllGlobals());

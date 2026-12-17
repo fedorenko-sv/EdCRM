@@ -11,9 +11,9 @@ export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 export const metadata = buildPublicMetadata({
-  title: "Наши преподаватели | Робокс Липецк",
+  title: "Наши преподаватели | EdCRM",
   description:
-    "Команда опытных педагогов школы робототехники и программирования Робокс в Липецке. Индивидуальный подход, малые группы, вовлечённость каждого ребёнка.",
+    "Команда опытных педагогов школы робототехники и программирования EdCRM в учебном центре. Индивидуальный подход, малые группы, вовлечённость каждого ребёнка.",
   path: "/teachers",
 });
 
@@ -82,7 +82,7 @@ export default async function TeachersPage() {
         jobTitle: "Преподаватель робототехники и программирования",
         worksFor: {
           "@type": "EducationalOrganization",
-          name: "Робокс",
+          name: "EdCRM",
         },
         url: t.slug
           ? publicSiteUrl(`/teachers/${t.slug}`)
@@ -124,7 +124,7 @@ export default async function TeachersPage() {
               letterSpacing: "0.06em",
             }}
           >
-            Робокс
+            EdCRM
           </p>
           <h1
             style={{

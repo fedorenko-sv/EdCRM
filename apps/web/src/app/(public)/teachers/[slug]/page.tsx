@@ -68,10 +68,10 @@ export async function generateMetadata({
     });
   }
   return buildPublicMetadata({
-    title: `${teacher.full_name} — преподаватель | Робокс Липецк`,
+    title: `${teacher.full_name} — преподаватель | EdCRM`,
     description:
       teacher.public_bio?.slice(0, 155) ||
-      `${teacher.full_name} — преподаватель школы робототехники и программирования Робокс в Липецке.`,
+      `${teacher.full_name} — преподаватель школы робототехники и программирования EdCRM в учебном центре.`,
     path: `/teachers/${teacher.slug}`,
     image: teacher.avatar_url,
   });
@@ -140,7 +140,7 @@ export default async function TeacherDetailPage({
     description: teacher.public_bio || undefined,
     worksFor: {
       "@type": "EducationalOrganization",
-      name: "Робокс",
+      name: "EdCRM",
       url: publicSiteUrl("/"),
     },
     url: publicSiteUrl(`/teachers/${teacher.slug}`),
@@ -232,7 +232,7 @@ export default async function TeacherDetailPage({
                 marginBottom: "8px",
               }}
             >
-              Преподаватель Робокс
+              Преподаватель EdCRM
             </p>
             <h1
               style={{

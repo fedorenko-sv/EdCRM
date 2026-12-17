@@ -112,7 +112,7 @@ export async function writeParentAccessAudit(input: {
 }
 
 export function newTemporaryParentPassword() {
-  return temporaryPortalPassword("Roboks");
+  return temporaryPortalPassword("EdCRM");
 }
 
 export function parentAccessStatus(guardian: any, links: any[], authUserExists: boolean) {

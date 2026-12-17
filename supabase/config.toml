@@ -1,18 +1,33 @@
-project_id = "robotics-crm"
+project_id = "edcrm-demo-mvp"
 
 [api]
-port = 54321
+port = 58421
 schemas = ["public"]
-extra_search_path = ["public"]
+extra_search_path = ["public", "extensions"]
 
 [db]
-port = 54322
+port = 58422
+shadow_port = 58420
+major_version = 17
+
+[db.seed]
+enabled = false
 
 [studio]
-port = 54323
+port = 58423
+
+[inbucket]
+port = 58424
+smtp_port = 58425
+pop3_port = 58426
 
 [auth]
 enabled = true
+site_url = "http://localhost:3112"
+additional_redirect_urls = ["http://localhost:3112", "http://127.0.0.1:3112"]
 
 [storage]
 enabled = true
+
+[analytics]
+enabled = false

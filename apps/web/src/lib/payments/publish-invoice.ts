@@ -84,6 +84,6 @@ export async function publishInvoiceForParent(input: {
     reused: link.reused,
     channel,
     maxLinked: channel === "max",
-    message: `Робокс: выставлен счёт ${invoice.title} на сумму ${Number(invoice.amount).toLocaleString("ru-RU")} ₽. Оплатить: ${link.payUrl}`,
+    message: `EdCRM: выставлен счёт ${invoice.title} на сумму ${Number(invoice.amount).toLocaleString("ru-RU")} ₽. Оплатить: ${link.payUrl}`,
   };
 }

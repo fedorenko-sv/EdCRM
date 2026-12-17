@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
+import { getBrandConfig } from "@/shared/config/brand";
 import { publicAssetUrl, publicSiteUrl } from "@/shared/config/public-site";
 
-export const PUBLIC_BRAND_NAME = "Робокс";
-export const DEFAULT_HOME_TITLE = "Робототехника и программирование для детей в Липецке";
-export const DEFAULT_HOME_DESCRIPTION = "Курсы робототехники, Scratch, Python и Arduino для детей 6–14 лет в Липецке. Запись на бесплатное пробное занятие в мини-группе.";
+export const PUBLIC_BRAND_NAME = getBrandConfig().name;
+export const DEFAULT_HOME_TITLE = "Робототехника и программирование для детей в учебном центре";
+export const DEFAULT_HOME_DESCRIPTION = "Курсы робототехники, Scratch, Python и Arduino для детей 6–14 лет в учебном центре. Запись на бесплатное пробное занятие в мини-группе.";
 
 function titleWithoutBrand(value: string) {
   let title = String(value || "").trim();
-  const suffix = /\s*(?:[|—–-]\s*)?(?:Робокс(?:\s+Липецк)?|Школа Robotics(?:\s+Липецк)?)\s*$/i;
-  while (suffix.test(title) && title.toLocaleLowerCase("ru") !== PUBLIC_BRAND_NAME.toLocaleLowerCase("ru")) {
+  const brand = getBrandConfig().name;
+  const escaped = brand.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const suffix = new RegExp(`\\s*(?:[|—–-]\\s*)?${escaped}\\s*$`, "i");
+  while (suffix.test(title) && title.toLocaleLowerCase("ru") !== brand.toLocaleLowerCase("ru")) {
     title = title.replace(suffix, "").trim();
   }
   return title || DEFAULT_HOME_TITLE;
@@ -16,15 +19,16 @@ function titleWithoutBrand(value: string) {
 
 export function brandedPublicTitle(value: string) {
   const title = titleWithoutBrand(value);
-  return title === PUBLIC_BRAND_NAME ? title : `${title} — ${PUBLIC_BRAND_NAME}`;
+  const brand = getBrandConfig().name;
+  return title === brand ? title : `${title} — ${brand}`;
 }
 
 export function buildPublicMetadata({
   title,
   description,
   path = "/",
-  image = "/og-default.webp",
-  favicon = "/favicon.ico",
+  image = "/og-default.svg",
+  favicon = "/favicon.svg",
   noIndex = false,
 }: {
   title: string;
@@ -37,7 +41,7 @@ export function buildPublicMetadata({
   const finalTitle = brandedPublicTitle(title);
   const canonical = publicSiteUrl(path);
   const socialImage = publicAssetUrl(image);
-  const faviconUrl = favicon?.startsWith("/") ? favicon : favicon ? publicAssetUrl(favicon, "/favicon.ico") : "/favicon.ico";
+  const faviconUrl = favicon?.startsWith("/") ? favicon : favicon ? publicAssetUrl(favicon, "/favicon.svg") : "/favicon.svg";
 
   return {
     title: finalTitle,
@@ -45,14 +49,14 @@ export function buildPublicMetadata({
     alternates: { canonical },
     robots: noIndex ? { index: false, follow: false } : { index: true, follow: true },
     icons: {
-      icon: [{ url: faviconUrl || "/favicon.ico" }, { url: "/favicon.svg", type: "image/svg+xml" }],
-      shortcut: "/favicon.ico",
+      icon: [{ url: faviconUrl || "/favicon.svg" }, { url: "/favicon.svg", type: "image/svg+xml" }],
+      shortcut: "/favicon.svg",
     },
     openGraph: {
       title: finalTitle,
       description,
       url: canonical,
-      siteName: PUBLIC_BRAND_NAME,
+      siteName: getBrandConfig().name,
       locale: "ru_RU",
       type: "website",
       images: [{ url: socialImage, width: 1200, height: 630, alt: finalTitle }],
@@ -71,8 +75,8 @@ export function resolveHomeSeo(block: { title?: string | null; subtitle?: string
   return {
     title: String(block?.title || "").trim() || DEFAULT_HOME_TITLE,
     description: String(block?.subtitle || "").trim() || DEFAULT_HOME_DESCRIPTION,
-    image: String(content.ogImage || content.socialImage || "").trim() || "/og-default.webp",
-    favicon: String(content.favicon || "").trim() || "/favicon.ico",
+    image: String(content.ogImage || content.socialImage || "").trim() || "/og-default.svg",
+    favicon: String(content.favicon || "").trim() || "/favicon.svg",
   };
 }
 
@@ -98,10 +102,10 @@ export function buildOrganizationJsonLd({
     name,
     url: publicSiteUrl("/"),
     logo: publicAssetUrl(logo, "/favicon.svg"),
-    image: publicAssetUrl(image, "/og-default.webp"),
+    image: publicAssetUrl(image, "/og-default.svg"),
     description,
     ...(phone ? { telephone: phone } : {}),
-    ...(address ? { address: { "@type": "PostalAddress", streetAddress: address, addressLocality: "Липецк", addressCountry: "RU" } } : {}),
+    ...(address ? { address: { "@type": "PostalAddress", streetAddress: address, addressLocality: getBrandConfig().city, addressCountry: "RU" } } : {}),
   };
 }
 

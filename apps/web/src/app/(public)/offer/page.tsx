@@ -6,8 +6,8 @@ import { getLegalPageDefault } from "@/shared/utils/legal-page-defaults";
 export const revalidate = 300;
 
 export const metadata = buildPublicMetadata({
-  title: "Публичная оферта | Робокс Липецк",
-  description: "Публичная оферта на оказание развивающих услуг школы робототехники и программирования Робокс.",
+  title: "Публичная оферта | EdCRM",
+  description: "Публичная оферта на оказание развивающих услуг школы робототехники и программирования EdCRM.",
   path: "/offer",
 });
 

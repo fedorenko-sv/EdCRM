@@ -1,4 +1,4 @@
-export function temporaryPortalPassword(prefix = "Roboks") {
+export function temporaryPortalPassword(prefix = "EdCRM") {
   const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
   const bytes = new Uint8Array(12);
 

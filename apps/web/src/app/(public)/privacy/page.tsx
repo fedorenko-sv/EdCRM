@@ -6,8 +6,8 @@ import { getLegalPageDefault } from "@/shared/utils/legal-page-defaults";
 export const revalidate = 300;
 
 export const metadata = buildPublicMetadata({
-  title: "Политика конфиденциальности | Робокс Липецк",
-  description: "Политика обработки персональных данных на сайте школы робототехники Робокс.",
+  title: "Политика конфиденциальности | EdCRM",
+  description: "Политика обработки персональных данных на сайте школы робототехники EdCRM.",
   path: "/privacy",
 });
 

@@ -3,7 +3,7 @@ import { buildPublicMetadata } from "@/shared/seo/public-metadata";
 
 export const metadata = buildPublicMetadata({
   title: "Спасибо за заявку",
-  description: "Подтверждение отправки заявки в школу Робокс.",
+  description: "Подтверждение отправки заявки в школу EdCRM.",
   path: "/thanks",
   noIndex: true,
 });

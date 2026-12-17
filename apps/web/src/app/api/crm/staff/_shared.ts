@@ -85,7 +85,7 @@ export async function resolveOrganizationId(preferred?: string) {
   const { data: org, error } = await admin
     .from("organizations")
     .select("id")
-    .eq("slug", process.env.DEFAULT_ORG_SLUG || "robotics-lipetsk")
+    .eq("slug", process.env.DEFAULT_ORG_SLUG || "education-center")
     .single();
 
   if (error || !org) {
@@ -96,7 +96,7 @@ export async function resolveOrganizationId(preferred?: string) {
 }
 
 export function temporaryPassword() {
-  return temporaryPortalPassword("Roboks");
+  return temporaryPortalPassword("EdCRM");
 }
 
 const staffOrganizationMetadataKey = "edcrm_staff_organization_id";

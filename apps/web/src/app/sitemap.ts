@@ -4,11 +4,11 @@ import { publicSiteUrl } from "@/shared/config/public-site";
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     "",
-    "/robototekhnika-dlya-detey-lipetsk",
-    "/programmirovanie-dlya-detey-lipetsk",
-    "/scratch-dlya-detey-lipetsk",
-    "/python-dlya-detey-lipetsk",
-    "/arduino-dlya-detey-lipetsk",
+    "/robototekhnika-dlya-detey",
+    "/programmirovanie-dlya-detey",
+    "/scratch-dlya-detey",
+    "/python-dlya-detey",
+    "/arduino-dlya-detey",
     "/probnoe-zanyatie",
     "/raspisanie",
     "/stoimost",

@@ -1,25 +1,25 @@
 import React from "react";
 import Link from "next/link";
 import { Button } from "@robotics-crm/ui";
-import { Code, ArrowLeft, Check, Compass } from "lucide-react";
+import { Gamepad2, ArrowLeft, Check, Compass } from "lucide-react";
 import { publicSiteUrl } from "@/shared/config/public-site";
 import { buildPublicMetadata, safeJsonLdStringify } from "@/shared/seo/public-metadata";
 
 export const metadata = buildPublicMetadata({
-  title: "Курсы Python для детей в Липецке | Обучение программированию",
-  description: "Курсы программирования на Python для детей и подростков 10–14 лет в Липецке. Практика написания кода, разработка чат-ботов и логических программ с нуля.",
-  path: "/python-dlya-detey-lipetsk",
+  title: "Обучение Scratch программированию детей в учебном центре",
+  description: "Курсы программирования Scratch для детей 7–11 лет в учебном центре. Создание игр, мультфильмов и анимаций. Запишитесь на первое бесплатное пробное занятие!",
+  path: "/scratch-dlya-detey",
 });
 
-export default function PythonPage() {
+export default function ScratchPage() {
   const jsonLdCourse = {
     "@context": "https://schema.org",
     "@type": "Course",
-    "name": "Программирование на Python для детей в Липецке",
-    "description": "Практический курс обучения программированию на языке Python для школьников от 10 до 14 лет.",
+    "name": "Программирование на Scratch для детей в учебном центре",
+    "description": "Практический курс обучения основам алгоритмического мышления и разработки 2D-игр в визуальной среде Scratch для детей 7–11 лет.",
     "provider": {
       "@type": "EducationalOrganization",
-      "name": "Робокс Липецк",
+      "name": "EdCRM",
       "sameAs": publicSiteUrl("/")
     }
   };
@@ -37,8 +37,8 @@ export default function PythonPage() {
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "Python",
-        "item": publicSiteUrl("/python-dlya-detey-lipetsk")
+        "name": "Scratch",
+        "item": publicSiteUrl("/scratch-dlya-detey")
       }
     ]
   };
@@ -63,17 +63,17 @@ export default function PythonPage() {
           
           <div style={{ display: "flex", gap: "16px", alignItems: "center", marginBottom: "16px" }}>
             <div style={{ background: "var(--color-primary-soft)", color: "var(--color-primary)", padding: "10px", borderRadius: "10px" }}>
-              <Code size={28} />
+              <Gamepad2 size={28} />
             </div>
-            <span className="badge badge-blue" style={{ fontWeight: 800 }}>Возраст 10–14 лет</span>
+            <span className="badge badge-blue" style={{ fontWeight: 800 }}>Возраст 7–11 лет</span>
           </div>
 
           <h1 style={{ fontSize: "var(--font-h1)", fontFamily: "var(--font-geologica)", lineHeight: 1.2, marginBottom: "20px" }}>
-            Курсы Python для школьников в Липецке
+            Курс Scratch программирования в учебном центре
           </h1>
           
           <p style={{ fontSize: "var(--font-body-lg)", color: "var(--color-text-muted)", lineHeight: 1.6, marginBottom: "32px" }}>
-            Профессиональное программирование на одном из самых популярных языков мира. Дети изучают реальный синтаксис, пишут консольные программы и проектируют умных Telegram-ботов.
+            Увлекательное введение в мир программирования через визуальные блоки. Дети создают собственные игры и истории, не отвлекаясь на сложный синтаксис текстового кода.
           </p>
 
           <Link href="/#lead-form">
@@ -92,10 +92,10 @@ export default function PythonPage() {
             <h2 style={{ fontSize: "var(--font-h2)", fontFamily: "var(--font-geologica)", marginBottom: "20px" }}>Чему научится ребёнок</h2>
             <div style={{ display: "grid", gap: "16px" }}>
               {[
-                "Писать чистый текстовый синтаксис языка Python (переменные, типы данных, списки, кортежи);",
-                "Использовать циклы `for`/`while` и условные конструкции `if`-`elif`-`else` для управления поведением программ;",
-                "Проектировать собственные функции и подключать сторонние библиотеки (например, `telebot` или `random`);",
-                "Разрабатывать логику работы с API и создавать настоящих интерактивных ботов."
+                "Понимать основные концепции ИТ: переменные, списки, циклы и условные операторы;",
+                "Проектировать 2D-игры: от прорисовки персонажей до программирования их поведения;",
+                "Управлять звуком, сценой и анимацией;",
+                "Создавать игры с физикой прыжков, начислением очков и переключением уровней."
               ].map((text, i) => (
                 <div key={i} style={{ display: "flex", gap: "12px", alignItems: "flex-start" }}>
                   <Check size={18} style={{ color: "var(--color-success)", flexShrink: 0, marginTop: "3px" }} />
@@ -110,20 +110,20 @@ export default function PythonPage() {
             <h3 style={{ fontSize: "var(--font-h3)", fontFamily: "var(--font-geologica)", marginBottom: "16px" }}>Программа первого месяца обучения</h3>
             <div style={{ display: "grid", gap: "16px" }}>
               <div>
-                <div style={{ fontWeight: 800, fontSize: "var(--font-small)", color: "var(--color-primary)", marginBottom: "4px" }}>Урок 1: Синтаксис и первая консольная программа</div>
-                <div style={{ fontSize: "var(--font-small)", color: "var(--color-text-muted)" }}>Знакомство с Python, установкой окружения VS Code. Вывод текста и ввод данных от пользователя.</div>
+                <div style={{ fontWeight: 800, fontSize: "var(--font-small)", color: "var(--color-primary)", marginBottom: "4px" }}>Урок 1: Знакомство со сценой и спрайтами</div>
+                <div style={{ fontSize: "var(--font-small)", color: "var(--color-text-muted)" }}>Создание первой интерактивной открытки. Логика смены костюмов и перемещения объектов при клике.</div>
               </div>
               <div>
-                <div style={{ fontWeight: 800, fontSize: "var(--font-small)", color: "var(--color-primary)", marginBottom: "4px" }}>Урок 2: Разработка логической игры «Угадай число»</div>
-                <div style={{ fontSize: "var(--font-small)", color: "var(--color-text-muted)" }}>Создание алгоритма сравнения чисел с использованием генератора случайных значений и цикла `while`.</div>
+                <div style={{ fontWeight: 800, fontSize: "var(--font-small)", color: "var(--color-primary)", marginBottom: "4px" }}>Урок 2: Игра «Поймай предмет» (Логика координат)</div>
+                <div style={{ fontSize: "var(--font-small)", color: "var(--color-text-muted)" }}>Создание игры-сборщика падающих фруктов. Опыт работы с переменными для начисления очков и случайными числами.</div>
               </div>
               <div>
-                <div style={{ fontWeight: 800, fontSize: "var(--font-small)", color: "var(--color-primary)", marginBottom: "4px" }}>Урок 3: Работа со списками и текстовыми данными</div>
-                <div style={{ fontSize: "var(--font-small)", color: "var(--color-text-muted)" }}>Написание программы-помощника для управления личными делами. Хранение, удаление и добавление записей.</div>
+                <div style={{ fontWeight: 800, fontSize: "var(--font-small)", color: "var(--color-primary)", marginBottom: "4px" }}>Урок 3: Игра «Лабиринт» (Условные конструкции)</div>
+                <div style={{ fontSize: "var(--font-small)", color: "var(--color-text-muted)" }}>Программирование движения персонажа по клавишам со стрелками. Детекция соприкосновения со стенами лабиринта.</div>
               </div>
               <div>
-                <div style={{ fontWeight: 800, fontSize: "var(--font-small)", color: "var(--color-primary)", marginBottom: "4px" }}>Урок 4: Введение в разработку Telegram-бота</div>
-                <div style={{ fontSize: "var(--font-small)", color: "var(--color-text-muted)" }}>Подключение библиотеки `pyTelegramBotAPI`, регистрация бота в BotFather и запуск первого простого эхо-бота.</div>
+                <div style={{ fontWeight: 800, fontSize: "var(--font-small)", color: "var(--color-primary)", marginBottom: "4px" }}>Урок 4: Защита игрового проекта</div>
+                <div style={{ fontSize: "var(--font-small)", color: "var(--color-text-muted)" }}>Ребенок дорабатывает один из созданных проектов, добавляя собственные правила игры, и демонстрирует родителям.</div>
               </div>
             </div>
           </div>
@@ -131,27 +131,30 @@ export default function PythonPage() {
           {/* Schedule Summary */}
           <div>
             <h3 style={{ fontSize: "var(--font-h3)", fontFamily: "var(--font-geologica)", marginBottom: "16px" }}>График занятий и стоимость</h3>
+            <p style={{ fontSize: "var(--font-body)", color: "var(--color-text-muted)", marginBottom: "20px" }}>
+              Группы формируются по 6-8 человек. Занятия проводятся 2 раза в неделю по 90 минут с перерывом на чай и разминку.
+            </p>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
               <div style={{ background: "white", padding: "20px", borderRadius: "12px", border: "1px solid var(--color-border)" }}>
                 <div style={{ fontSize: "12px", color: "var(--color-text-muted)", textTransform: "uppercase", fontWeight: 700, marginBottom: "4px" }}>Расписание</div>
-                <div style={{ fontWeight: 800, fontSize: "15px" }}>Суббота 12:00</div>
+                <div style={{ fontWeight: 800, fontSize: "15px" }}>Среда / Пятница 18:00</div>
               </div>
               <div style={{ background: "white", padding: "20px", borderRadius: "12px", border: "1px solid var(--color-border)" }}>
                 <div style={{ fontSize: "12px", color: "var(--color-text-muted)", textTransform: "uppercase", fontWeight: 700, marginBottom: "4px" }}>Стоимость абонемента</div>
-                <div style={{ fontWeight: 800, fontSize: "15px" }}>4 800 ₽ / месяц (4 занятия по 90 мин)</div>
+                <div style={{ fontWeight: 800, fontSize: "15px" }}>4 000 ₽ / месяц (4 занятия по 90 мин)</div>
               </div>
             </div>
           </div>
 
           {/* CTA Footer */}
           <div style={{ textAlign: "center", borderTop: "1px solid var(--color-border)", paddingTop: "40px" }}>
-            <h4 style={{ fontSize: "1.2rem", fontWeight: 700, marginBottom: "16px" }}>Записаться на пробное занятие</h4>
+            <h4 style={{ fontSize: "1.2rem", fontWeight: 700, marginBottom: "16px" }}>Записаться на пробный урок</h4>
             <p style={{ fontSize: "var(--font-small)", color: "var(--color-text-muted)", marginBottom: "24px" }}>
-              Занятие проходит на удобных компьютерах под чутким руководством наставника. Опыт программирования не требуется!
+              Каждый ребенок на первом пробном уроке гарантированно создаст свой первый мини-мультфильм или игру!
             </p>
             <Link href="/#lead-form">
               <Button variant="primary-site" style={{ background: "var(--color-accent)" }}>
-                Подать заявку
+                Зарегистрироваться на урок
               </Button>
             </Link>
           </div>

@@ -17,7 +17,7 @@ describe("legal page defaults", () => {
 
     legalPageDocs.forEach((doc) => {
       const page = getLegalPageDefault(doc.key, {
-        schoolName: "Робокс",
+        schoolName: "EdCRM",
         email: "hello@example.com",
         phone: "+7 000 000-00-00",
       });

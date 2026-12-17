@@ -47,7 +47,7 @@ describe("site media helpers", () => {
   });
 
   it("normalizes Supabase Storage public URLs before saving site content media", () => {
-    const fullUrl = "https://akhcnpvhivijdrvohwgd.supabase.co/storage/v1/object/public/site-assets/student-projects/%D0%A0%D0%BE%D0%B1%D0%BE%D1%82.jpg";
+    const fullUrl = "https://example.supabase.co/storage/v1/object/public/site-assets/student-projects/%D0%A0%D0%BE%D0%B1%D0%BE%D1%82.jpg";
 
     expect(normalizeSiteMediaPath(fullUrl)).toBe("student-projects/Робот.jpg");
     expect(buildSiteImageItem({ url: fullUrl }, 10, { title: "Робот", alt: "Робот" })).toEqual({

@@ -10,7 +10,7 @@ import { inspectMediaUpload, mediaStorageNameBelongsToOrganization, namespaceMed
 import { checkRateLimit, rateLimitResponse, requestFingerprint } from "@/lib/security/rate-limit";
 import { loadStaffAuthContext } from "@/features/staff/auth-context";
 
-const DEFAULT_LOCAL_MEDIA_DIR = "/opt/edcrm/media";
+const DEFAULT_LOCAL_MEDIA_DIR = "./media";
 const WHITELIST_FOLDERS = [
   "branding",
   "hero",

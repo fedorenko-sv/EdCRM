@@ -7,8 +7,8 @@ import { getLegalPageDefault } from "@/shared/utils/legal-page-defaults";
 export const revalidate = 300;
 
 export const metadata = buildPublicMetadata({
-  title: "Согласие на обработку персональных данных | Робокс Липецк",
-  description: "Согласие на обработку персональных данных для родителей и учащихся школы Робокс Липецк.",
+  title: "Согласие на обработку персональных данных | EdCRM",
+  description: "Согласие на обработку персональных данных для родителей и учащихся школы EdCRM.",
   path: "/consent",
 });
 

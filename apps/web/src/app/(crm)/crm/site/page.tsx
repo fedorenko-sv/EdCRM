@@ -148,14 +148,14 @@ export default function CrmSitePage() {
   const demo = isDemoMode();
 
   // Tab: Branding
-  const [brandName, setBrandName] = useState("Робокс");
-  const [brandLogo, setBrandLogo] = useState("branding/roboks-logo.svg");
-  const [brandFavicon, setBrandFavicon] = useState("branding/favicon.ico");
+  const [brandName, setBrandName] = useState("EdCRM");
+  const [brandLogo, setBrandLogo] = useState("/favicon.svg");
+  const [brandFavicon, setBrandFavicon] = useState("branding/favicon.svg");
   const [brandPrimaryColor, setBrandPrimaryColor] = useState("#8ED0DD");
   const [brandAccentColor, setBrandAccentColor] = useState("#DA3C8C");
   const [brandGradient, setBrandGradient] = useState("linear-gradient(135deg, #8ED0DD 0%, #463E8E 50%, #DA3C8C 100%)");
   const [brandLogoDisplay, setBrandLogoDisplay] = useState("full"); // full, compact, sign
-  const [brandLogoAlt, setBrandLogoAlt] = useState("Робокс — школа робототехники и программирования в Липецке");
+  const [brandLogoAlt, setBrandLogoAlt] = useState("EdCRM — школа робототехники и программирования в учебном центре");
 
   // Tab 1: Home/Hero & Portal Preview
   const [heroBadge, setHeroBadge] = useState("");
@@ -266,10 +266,10 @@ export default function CrmSitePage() {
   const [footerNavLinks, setFooterNavLinks] = useState<any[]>(defaultPublicFooterLinks);
 
   const [contactsPage, setContactsPage] = useState({
-    eyebrow: "Робокс",
+    eyebrow: "EdCRM",
     title: "Контакты",
     subtitle: "",
-    notice: "Официальные реквизиты школы Робокс.",
+    notice: "Официальные реквизиты школы EdCRM.",
     showBranches: true,
     showLegalSummary: true,
     showBankRequisites: false,
@@ -352,7 +352,7 @@ export default function CrmSitePage() {
       const { data: org, error: orgError } = await (supabase
         .from("organizations") as any)
         .select("*")
-        .eq("slug", "robotics-lipetsk")
+        .eq("slug", "education-center")
         .single();
 
       if (orgError || !org) throw new Error("Организация не найдена");
@@ -439,14 +439,14 @@ export default function CrmSitePage() {
         // Branding block
         const brand = blocks.find((b: any) => b.block_key === "site.branding");
         if (brand) {
-          setBrandName(brand.title || "Робокс");
-          setBrandLogo(brand.content?.logo || "branding/roboks-logo.svg");
-          setBrandFavicon(brand.content?.favicon || "branding/favicon.ico");
+          setBrandName(brand.title || "EdCRM");
+          setBrandLogo(brand.content?.logo || "/favicon.svg");
+          setBrandFavicon(brand.content?.favicon || "branding/favicon.svg");
           setBrandPrimaryColor(brand.content?.primaryColor || "#8ED0DD");
           setBrandAccentColor(brand.content?.accentColor || "#DA3C8C");
           setBrandGradient(brand.content?.gradient || "linear-gradient(135deg, #8ED0DD 0%, #463E8E 50%, #DA3C8C 100%)");
           setBrandLogoDisplay(brand.content?.logoDisplay || "full");
-          setBrandLogoAlt(brand.content?.logoAlt || "Робокс — школа робототехники и программирования в Липецке");
+          setBrandLogoAlt(brand.content?.logoAlt || "EdCRM — школа робототехники и программирования в учебном центре");
         }
 
         const contacts = blocks.find((b: any) => b.block_key === "contacts.page");
@@ -1558,7 +1558,7 @@ export default function CrmSitePage() {
       <div style={{ display: "flex", alignContent: "center", justifyContent: "space-between", gap: "16px" }}>
         <div>
           <h1 style={{ fontSize: "var(--font-h2)", fontFamily: "var(--font-geologica)", margin: "0 0 4px" }}>Управление сайтом</h1>
-          <p style={{ fontSize: "var(--font-small)", color: "var(--color-text-muted)", margin: 0 }}>Настройка внешнего вида, медиафайлов, тарифов, контактов и правовой информации школы Робокс.</p>
+          <p style={{ fontSize: "var(--font-small)", color: "var(--color-text-muted)", margin: 0 }}>Настройка внешнего вида, медиафайлов, тарифов, контактов и правовой информации школы EdCRM.</p>
         </div>
       </div>
 
@@ -1770,8 +1770,8 @@ export default function CrmSitePage() {
                 <div className="form-group">
                   <label className="form-label">Заголовок страницы</label>
                   <input type="text" className="form-input" value={seoTitle} onChange={e => setSeoTitle(e.target.value)} />
-                  <span className="form-hint">{seoTitle.length} символов. Бренд «Робокс» добавляется автоматически один раз.</span>
-                  {/Робокс/i.test(seoTitle) && <span style={{ color: "#B45309", fontSize: "11px", fontWeight: 700 }}>Уберите бренд из поля, чтобы предпросмотр был понятнее: система всё равно устранит повтор.</span>}
+                  <span className="form-hint">{seoTitle.length} символов. Бренд «EdCRM» добавляется автоматически один раз.</span>
+                  {/EdCRM/i.test(seoTitle) && <span style={{ color: "#B45309", fontSize: "11px", fontWeight: 700 }}>Уберите бренд из поля, чтобы предпросмотр был понятнее: система всё равно устранит повтор.</span>}
                 </div>
                 <div className="form-group">
                   <label className="form-label">Описание страницы</label>
@@ -1796,7 +1796,7 @@ export default function CrmSitePage() {
                 {(!seoTitle.trim() || !seoDescription.trim()) && <div style={{ padding: "10px 12px", borderRadius: 8, background: "#FEF3C7", color: "#92400E", fontSize: 12, fontWeight: 700 }}>Заполните title и description. Пустые поля будут заменены безопасными значениями по умолчанию.</div>}
                 <div style={{ padding: 16, border: "1px solid var(--color-border)", borderRadius: 12, background: "white", display: "grid", gap: 6 }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                    <img src={brandFavicon ? getMediaUrl(brandFavicon) : "/favicon.ico"} alt="" width="20" height="20" style={{ borderRadius: 4 }} />
+                    <img src={brandFavicon ? getMediaUrl(brandFavicon) : "/favicon.svg"} alt="" width="20" height="20" style={{ borderRadius: 4 }} />
                     <span style={{ color: "#166534", fontSize: 13 }}>{getPublicSiteConfig().hostname}</span>
                   </div>
                   <strong style={{ color: "#1A0DAB", fontSize: 18 }}>{brandedPublicTitle(seoTitle)}</strong>
@@ -1905,7 +1905,7 @@ export default function CrmSitePage() {
           {activeTab === "branding" && (
             <form onSubmit={handleSaveBranding} style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
               <div className="card-crm">
-                <h3 style={{ fontSize: "15px", fontWeight: 700, borderBottom: "1px solid var(--color-border)", paddingBottom: "8px", margin: 0 }}>Настройки бренда Робокс</h3>
+                <h3 style={{ fontSize: "15px", fontWeight: 700, borderBottom: "1px solid var(--color-border)", paddingBottom: "8px", margin: 0 }}>Настройки бренда EdCRM</h3>
                 
                 <div className="form-group">
                   <label className="form-label">Название бренда</label>
@@ -2354,7 +2354,7 @@ export default function CrmSitePage() {
               <div style={{ padding: "12px 14px", border: "1px solid var(--color-primary-soft)", borderRadius: "10px", background: "#F8FAFF", color: "var(--color-text-muted)", fontSize: "12px" }}>Цены редактируются в разделе “Направления и цены”. Публичный сайт использует только опубликованные записи `course_tariffs`.</div>
               <div className="card-crm">
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid var(--color-border)", paddingBottom: "8px" }}>
-                  <h3 style={{ fontSize: "15px", fontWeight: 700, margin: 0 }}>Публичные тарифы Робокс</h3>
+                  <h3 style={{ fontSize: "15px", fontWeight: 700, margin: 0 }}>Публичные тарифы EdCRM</h3>
                   <Button variant="primary-crm" onClick={() => setEditingTariff({ title: "", audience: "school", format: "", price: 0, is_one_time: false, sort_order: 100, show_on_site: true })}>
                     <Plus size={14} /> Создать тариф
                   </Button>
@@ -2632,7 +2632,7 @@ export default function CrmSitePage() {
               <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
                 <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
                   <input type="checkbox" id="f_legalName" checked={footerShowLegalName} onChange={e => setFooterShowLegalName(e.target.checked)} />
-                  <label htmlFor="f_legalName" style={{ fontSize: "13px", fontWeight: 600 }}>Показывать полное юридическое название (Юлдашев Рустам Хакимович (ИП))</label>
+                  <label htmlFor="f_legalName" style={{ fontSize: "13px", fontWeight: 600 }}>Показывать полное юридическое название (Не заполнено)</label>
                 </div>
                 <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
                   <input type="checkbox" id="f_inn" checked={footerShowInn} onChange={e => setFooterShowInn(e.target.checked)} />
@@ -2648,13 +2648,13 @@ export default function CrmSitePage() {
                 </div>
                 <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
                   <input type="checkbox" id="f_legalAddress" checked={footerShowLegalAddress} onChange={e => setFooterShowLegalAddress(e.target.checked)} />
-                  <label htmlFor="f_legalAddress" style={{ fontSize: "13px", fontWeight: 600 }}>Показывать юридический адрес (ул. Артемова, 5а, 126)</label>
+                  <label htmlFor="f_legalAddress" style={{ fontSize: "13px", fontWeight: 600 }}>Показывать юридический адрес (ул. Демонстрационная, 5а, 126)</label>
                 </div>
               </div>
 
               <div className="form-group">
                 <label className="form-label">Текст копирайта (поддерживает плейсхолдер {'{year}'} для авто-подстановки года)</label>
-                <input type="text" className="form-input" value={footerCopyrightText} onChange={e => setFooterCopyrightText(e.target.value)} placeholder="Например: © {year} Робокс Липецк. Все права защищены." required />
+                <input type="text" className="form-input" value={footerCopyrightText} onChange={e => setFooterCopyrightText(e.target.value)} placeholder="Например: © {year} EdCRM. Все права защищены." required />
               </div>
 
               <div style={{ borderTop: "1px solid var(--color-border)", paddingTop: "16px" }}>

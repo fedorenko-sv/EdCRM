@@ -291,7 +291,7 @@ export default function CrmGroupsPage() {
       setGroupFormError("");
       const rules = parseScheduleText(newSchedule);
       if (isDemoMode()) {
-        const orgRes = await supabase.from("organizations").select("id").eq("slug", "robotics-lipetsk").single() as any;
+        const orgRes = await supabase.from("organizations").select("id").eq("slug", "education-center").single() as any;
         if (!orgRes.data) throw new Error("Org not found");
         const { data, error } = await (supabase.from("groups") as any).insert({
           organization_id: orgRes.data.id,

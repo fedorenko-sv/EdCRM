@@ -45,7 +45,7 @@ type TabId = "organization" | "branches" | "courses" | "groups" | "staff" | "pay
 type GroupStatus = "draft" | "active" | "paused" | "closed";
 type StaffRole = "owner" | "admin" | "manager" | "teacher" | "accountant";
 
-const DEFAULT_ORG_SLUG = process.env.NEXT_PUBLIC_DEFAULT_ORG_SLUG || "robotics-lipetsk";
+const DEFAULT_ORG_SLUG = process.env.NEXT_PUBLIC_DEFAULT_ORG_SLUG || "education-center";
 const roleLabels: Record<string, string> = {
   owner: "Владелец",
   admin: "Администратор",
@@ -149,14 +149,14 @@ const emptyStaff = {
 
 const demoOrg = {
   id: "demo-org",
-  name: "Робокс",
-  slug: "robotics-lipetsk",
-  city: "Липецк",
+  name: "EdCRM",
+  slug: "education-center",
+  city: "Учебный центр",
   timezone: "Europe/Moscow",
-  phone: "+7 994 777-48-48",
-  email: "robokslip48@mail.ru",
-  legal_name: "ИП Юлдашев Рустам Хакимович",
-  inn: "482426310695",
+  phone: "",
+  email: "",
+  legal_name: "Не заполнено",
+  inn: "",
   ogrn: "",
 };
 
@@ -294,7 +294,7 @@ export default function CrmSettingsPage() {
     tokenConfigured: false,
     webhookSecret: "",
     webhookSecretConfigured: false,
-    webhookUrl: "https://xn--48-9kc0bsblm.xn--p1ai/api/bots/max/webhook",
+    webhookUrl: "http://localhost:3000/api/bots/max/webhook",
     botUsername: "",
     settings: {},
   });
@@ -359,10 +359,10 @@ export default function CrmSettingsPage() {
           {
             ...emptyBranch,
             id: "demo-branch-1",
-            name: "Филиал на Осканова",
-            address: "Липецк, ул. Осканова, 3",
-            phone: "+7 994 777-48-48",
-            email: "robokslip48@mail.ru",
+            name: "Филиал на Учебная",
+            address: "Учебный центр, ул. Учебная, 3",
+            phone: "",
+            email: "",
             work_hours: "Пн-Сб 09:00-20:00",
             description: "Светлый учебный класс с современным робототехническим оборудованием.",
             sort_order: 10,
@@ -375,7 +375,7 @@ export default function CrmSettingsPage() {
         const demoStaff = [
           {
             user_id: "demo-teacher-1",
-            full_name: "Загрядская Дарья",
+            full_name: "Демо Дарья",
             email: "paramonovadara838@mail.ru",
             phone: "+7 905 684-60-65",
             role: "teacher",
@@ -476,7 +476,7 @@ export default function CrmSettingsPage() {
           tokenConfigured: Boolean(maxSettingsRes.settings?.tokenConfigured),
           webhookSecret: maxSettingsRes.settings?.webhookSecret || "",
           webhookSecretConfigured: Boolean(maxSettingsRes.settings?.webhookSecretConfigured),
-          webhookUrl: maxSettingsRes.settings?.webhookUrl || "https://xn--48-9kc0bsblm.xn--p1ai/api/bots/max/webhook",
+          webhookUrl: maxSettingsRes.settings?.webhookUrl || "http://localhost:3000/api/bots/max/webhook",
           botUsername: maxSettingsRes.settings?.botUsername || "",
           settings: maxSettingsRes.settings?.settings || {},
         });

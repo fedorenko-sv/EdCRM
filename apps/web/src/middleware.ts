@@ -19,6 +19,10 @@ function applySensitiveCachePolicy(response: NextResponse, pathname: string) {
 
 export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
+  // This distribution has no external integrations or account provisioning.
+  if (/^\/api\/(bots|payments|jobs|debug|crm\/(bot-settings|payment-settings|invoice-payment-links|parent-access|staff\/(create|provision-access)))(\/|$)/.test(pathname)) {
+    return NextResponse.json({ error: "Недоступно в демоверсии" }, { status: 403 });
+  }
   const isCookieMutation = !["GET", "HEAD", "OPTIONS"].includes(request.method) && (
     cookieMutationPrefixes.some((prefix) => pathname.startsWith(prefix)) || cookiePaymentMutations.has(pathname)
   );
@@ -213,9 +217,9 @@ export const config = {
      * - api/public (public api endpoints, like submitting a lead)
      * - _next/static (static files)
      * - _next/image (image optimization files)
-     * - favicon.ico (favicon file)
+     * - favicon.svg (favicon file)
      * - images, icons, robots.txt, etc.
      */
-    "/((?!api/public|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    "/((?!api/public|_next/static|_next/image|favicon.svg|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
   ],
 };

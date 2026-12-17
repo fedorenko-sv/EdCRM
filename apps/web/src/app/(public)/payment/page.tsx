@@ -6,8 +6,8 @@ import { getLegalPageDefault } from "@/shared/utils/legal-page-defaults";
 export const revalidate = 300;
 
 export const metadata = buildPublicMetadata({
-  title: "Условия оплаты | Робокс Липецк",
-  description: "Условия оплаты услуг школы робототехники и программирования Робокс банковской картой.",
+  title: "Условия оплаты | EdCRM",
+  description: "Условия оплаты услуг школы робототехники и программирования EdCRM банковской картой.",
   path: "/payment",
 });
 

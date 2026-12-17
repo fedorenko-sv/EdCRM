@@ -64,7 +64,7 @@ create table public.organizations (
   id uuid primary key default gen_random_uuid(),
   name text not null,
   slug text not null unique,
-  city text not null default 'Липецк',
+  city text not null default 'Учебный центр',
   timezone text not null default 'Europe/Moscow',
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()

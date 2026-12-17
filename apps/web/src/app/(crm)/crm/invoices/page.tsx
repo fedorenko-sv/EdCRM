@@ -439,7 +439,7 @@ export default function CrmInvoicesPage() {
 
       if (isDemoMode() || invoice.id.startsWith("i-mock-") || invoice.id.length < 10) {
         const payUrl = `${window.location.origin}/pay/demo-${invoice.id}`;
-        const message = `Робокс: выставлен счёт ${invoice.title} на сумму ${invoice.amount.toLocaleString("ru-RU")} ₽. Оплатить: ${payUrl}`;
+        const message = `EdCRM: выставлен счёт ${invoice.title} на сумму ${invoice.amount.toLocaleString("ru-RU")} ₽. Оплатить: ${payUrl}`;
         setPublishedInvoiceLink({ invoiceId: invoice.id, payUrl, publicId: `demo-${invoice.id}`, message, regenerated: regenerate });
         setPublishMessage(regenerate ? "Демо-ссылка перевыпущена. Старая ссылка больше не используется." : "Демо-ссылка подготовлена.");
         return;
@@ -455,7 +455,7 @@ export default function CrmInvoicesPage() {
         throw new Error(payload.error || "Не удалось выставить счет родителю");
       }
 
-      const message = payload.message || `Робокс: выставлен счёт ${invoice.title} на сумму ${invoice.amount.toLocaleString("ru-RU")} ₽. Оплатить: ${payload.payUrl}`;
+      const message = payload.message || `EdCRM: выставлен счёт ${invoice.title} на сумму ${invoice.amount.toLocaleString("ru-RU")} ₽. Оплатить: ${payload.payUrl}`;
       setPublishedInvoiceLink({ invoiceId: invoice.id, payUrl: payload.payUrl, publicId: payload.publicId, message, regenerated: payload.regenerated === true });
       setPublishMessage(payload.regenerated ? "Ссылка перевыпущена. Старая ссылка перестала работать." : "Ссылка для родителя подготовлена.");
       setActionMessage("Счет выставлен родителю.");

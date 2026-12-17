@@ -6,8 +6,8 @@ import { publicSiteUrl } from "@/shared/config/public-site";
 import { buildPublicMetadata, safeJsonLdStringify } from "@/shared/seo/public-metadata";
 
 export const metadata = buildPublicMetadata({
-  title: "Бесплатное пробное занятие по робототехнике в Липецке",
-  description: "Запишитесь на бесплатное пробное занятие 90 минут по робототехнике и программированию в Липецке. Ребенок соберет первого робота на первом уроке!",
+  title: "Бесплатное пробное занятие по робототехнике в учебном центре",
+  description: "Запишитесь на бесплатное пробное занятие 90 минут по робототехнике и программированию в учебном центре. Ребенок соберет первого робота на первом уроке!",
   path: "/probnoe-zanyatie",
 });
 
@@ -15,9 +15,9 @@ export default function ProbnoeZanyatiePage() {
   const jsonLdOrg = {
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
-    "name": "Робокс Липецк",
+    "name": "EdCRM",
     "url": publicSiteUrl("/"),
-    "description": "Бесплатное ознакомительное занятие по робототехнике и программированию для детей в Липецке."
+    "description": "Бесплатное ознакомительное занятие по робототехнике и программированию для детей в учебном центре."
   };
 
   const jsonLdBreadcrumb = {
@@ -64,7 +64,7 @@ export default function ProbnoeZanyatiePage() {
           </div>
 
           <h1 style={{ fontSize: "var(--font-h1)", fontFamily: "var(--font-geologica)", lineHeight: 1.2, marginBottom: "20px" }}>
-            Бесплатное пробное занятие в Липецке
+            Бесплатное пробное занятие в учебном центре
           </h1>
           
           <p style={{ fontSize: "var(--font-body-lg)", color: "var(--color-text-muted)", lineHeight: 1.6, marginBottom: "32px" }}>

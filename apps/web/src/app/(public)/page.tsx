@@ -194,7 +194,7 @@ export default async function Page() {
   const brandingBlock = initialBlocks.find((block: any) => block.block_key === "site.branding");
   const homeSeo = resolveHomeSeo(initialBlocks.find((block: any) => block.block_key === "home.seo"));
   const jsonLdOrg = buildOrganizationJsonLd({
-    name: brandingBlock?.title || org?.name || "Робокс",
+    name: brandingBlock?.title || org?.name || "EdCRM",
     description: homeSeo.description,
     phone: orgPhone || org?.phone || null,
     address: orgAddress || org?.legal_address || null,

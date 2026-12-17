@@ -1,5 +1,7 @@
 "use client";
 
+import { getBrandConfig } from "@/shared/config/brand";
+
 import React from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -42,8 +44,8 @@ export default function TeacherLayout({
           {/* Logo */}
           <Link className="portal-logo" href="/teacher" style={{ display: "flex", alignItems: "center", gap: "10px", textDecoration: "none" }}>
             <img 
-              src="/api/crm/media?path=branding/roboks-logo.svg" 
-              alt="Робокс" 
+              src={getBrandConfig().logo}
+              alt={getBrandConfig().name}
               style={{ width: "32px", height: "32px", objectFit: "contain" }}
               onError={(e) => {
                 e.currentTarget.style.display = "none";
@@ -55,7 +57,7 @@ export default function TeacherLayout({
               width: "32px",
               height: "32px",
               borderRadius: "8px",
-              background: "var(--roboks-gradient)",
+              background: "var(--edcrm-gradient)",
               display: "none",
               alignItems: "center",
               justifyContent: "center",
@@ -66,7 +68,7 @@ export default function TeacherLayout({
               Р
             </div>
             <span style={{ fontWeight: 900, fontSize: "1.2rem", fontFamily: "var(--font-geologica)", color: "var(--color-text)" }}>
-              Робокс <span className="portal-audience" style={{ fontWeight: 500, color: "var(--color-text-muted)", fontSize: "0.95rem" }}>Наставникам</span>
+              EdCRM <span className="portal-audience" style={{ fontWeight: 500, color: "var(--color-text-muted)", fontSize: "0.95rem" }}>Наставникам</span>
             </span>
           </Link>
 

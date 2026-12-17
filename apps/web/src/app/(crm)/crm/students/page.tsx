@@ -317,8 +317,8 @@ export default function CrmStudentsPage() {
   };
 
   const buildParentAccessInstruction = () => (
-    `Здравствуйте! Для вас создан личный кабинет Робокс.\n\n` +
-    `Адрес входа:\nhttps://робокс48.рф/parent/login\n\n` +
+    `Здравствуйте! Для вас создан личный кабинет EdCRM.\n\n` +
+    `Адрес входа:\nhttps://example.com/parent/login\n\n` +
     `Логин:\n${selectedStudent?.parentEmail || ""}\n\n` +
     (temporaryParentPassword
       ? `Временный пароль:\n${temporaryParentPassword}\n\n`

@@ -5,6 +5,7 @@
  */
 export function getMediaUrl(path: string): string {
   if (!path) return "";
+  if (path.startsWith("/")) return path;
   if (path.startsWith("http://") || path.startsWith("https://")) {
     return path;
   }
@@ -24,8 +25,10 @@ export function getMediaUrl(path: string): string {
   }
 
   // Develop: Supabase Storage public bucket URL
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://akhcnpvhivijdrvohwgd.supabase.co";
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
   
+  if (!supabaseUrl) return "";
+
   // Strip trailing slashes if present
   const normalizedBaseUrl = supabaseUrl.endsWith("/") ? supabaseUrl.slice(0, -1) : supabaseUrl;
   const bucketName = process.env.NEXT_PUBLIC_MEDIA_BUCKET || "site-assets";

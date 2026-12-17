@@ -36,7 +36,7 @@ describe("public landing mobile CSS contract", () => {
           {
             id: "python",
             title: "Программирование на Python",
-            slug: "python-dlya-detey-lipetsk",
+            slug: "python-dlya-detey",
             min_age: 10,
             max_age: 14,
             short_description: "Освоение профессионального программирования на простых задачах.",

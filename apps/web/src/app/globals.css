@@ -1,30 +1,30 @@
 :root {
-  /* Roboks Design Tokens */
-  --roboks-cyan: #8ED0DD;
-  --roboks-purple: #463E8E;
-  --roboks-pink: #DA3C8C;
-  --roboks-dark: #2B2A29;
+  /* EdCRM Design Tokens */
+  --edcrm-cyan: #8ED0DD;
+  --edcrm-purple: #463E8E;
+  --edcrm-pink: #DA3C8C;
+  --edcrm-dark: #2B2A29;
   
-  --roboks-bg: #F7FBFD;
-  --roboks-card: #FFFFFF;
-  --roboks-border: #E3EEF3;
-  --roboks-muted: #6B7280;
+  --edcrm-bg: #F7FBFD;
+  --edcrm-card: #FFFFFF;
+  --edcrm-border: #E3EEF3;
+  --edcrm-muted: #6B7280;
   
-  --roboks-gradient: linear-gradient(135deg, #8ED0DD 0%, #463E8E 50%, #DA3C8C 100%);
+  --edcrm-gradient: linear-gradient(135deg, #8ED0DD 0%, #463E8E 50%, #DA3C8C 100%);
 
   /* Remapped standard variables */
-  --color-bg: var(--roboks-bg);
-  --color-surface: var(--roboks-card);
+  --color-bg: var(--edcrm-bg);
+  --color-surface: var(--edcrm-card);
   --color-surface-soft: rgba(142, 208, 221, 0.12);
 
-  --color-text: var(--roboks-dark);
-  --color-text-muted: var(--roboks-muted);
+  --color-text: var(--edcrm-dark);
+  --color-text-muted: var(--edcrm-muted);
 
-  --color-primary: var(--roboks-purple);
+  --color-primary: var(--edcrm-purple);
   --color-primary-dark: #2F286E;
   --color-primary-soft: rgba(70, 62, 142, 0.08);
 
-  --color-accent: var(--roboks-pink);
+  --color-accent: var(--edcrm-pink);
   --color-accent-dark: #C22B75;
   --color-accent-soft: rgba(218, 60, 140, 0.08);
 
@@ -38,7 +38,7 @@
   --color-danger: #DC2626;
   --color-danger-soft: #FEE2E2;
 
-  --color-border: var(--roboks-border);
+  --color-border: var(--edcrm-border);
 
   /* Font Sizes */
   --font-h1: 3rem;       /* 48px */

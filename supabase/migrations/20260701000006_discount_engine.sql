@@ -47,21 +47,6 @@ ADD COLUMN IF NOT EXISTS discount_amount numeric(12,2) NOT NULL DEFAULT 0,
 ADD COLUMN IF NOT EXISTS discount_title text,
 ADD COLUMN IF NOT EXISTS discount_percent numeric(5,2) NOT NULL DEFAULT 0;
 
--- 5. Seed default discount types for organization 'a3848a60-a292-491a-85eb-7f2824cf4e77'
-INSERT INTO public.discount_types (organization_id, code, title, percent, kind, is_one_time, is_active)
-VALUES
-  ('a3848a60-a292-491a-85eb-7f2824cf4e77', 'svo', 'Скидка СВО', 10.00, 'svo', false, true),
-  ('a3848a60-a292-491a-85eb-7f2824cf4e77', 'large_family', 'Многодетная семья', 10.00, 'large_family', false, true),
-  ('a3848a60-a292-491a-85eb-7f2824cf4e77', 'family_multi', 'Семейная скидка (несколько детей)', 10.00, 'family_multi', false, true),
-  ('a3848a60-a292-491a-85eb-7f2824cf4e77', 'referral', 'Приведи друга', 25.00, 'referral', true, true),
-  ('a3848a60-a292-491a-85eb-7f2824cf4e77', 'first_group', 'Первые из первых', 5.00, 'first_group', false, true)
-ON CONFLICT (organization_id, code) DO UPDATE SET
-  title = excluded.title,
-  percent = excluded.percent,
-  kind = excluded.kind,
-  is_one_time = excluded.is_one_time,
-  is_active = excluded.is_active;
-
 -- 6. Enable RLS on new tables
 ALTER TABLE public.discount_types ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.discount_assignments ENABLE ROW LEVEL SECURITY;

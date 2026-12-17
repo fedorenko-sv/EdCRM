@@ -200,9 +200,9 @@ export default function LandingPageClient({
   // Block Mappings & Fallbacks
   const heroBlock = getBlock('home.hero');
   const heroTitle = heroBlock?.title || "Бесплатное пробное занятие 90 минут: ребенок соберет и запрограммирует первого робота";
-  const heroSubtitle = heroBlock?.subtitle || "Курсы робототехники и программирования для детей 6–14 лет в Липецке. Практика на реальном оборудовании в мини-группах.";
+  const heroSubtitle = heroBlock?.subtitle || "Курсы робототехники и программирования для детей 6–14 лет в учебном центре. Практика на реальном оборудовании в мини-группах.";
   const heroBullets = heroBlock?.content?.bullets || ["Без предоплаты", "Оборудование включено", "Мини-группы до 8 детей", "Подберем группу по возрасту"];
-  const heroBadge = heroBlock?.content?.badge || "Школа робототехники в Липецке";
+  const heroBadge = heroBlock?.content?.badge || "Школа робототехники в учебном центре";
   const heroCtaText = heroBlock?.content?.ctaText || "Записаться на пробный урок";
   const heroSecondaryCtaText = heroBlock?.content?.secondaryCtaText || "Посмотреть проекты";
 
@@ -224,7 +224,7 @@ export default function LandingPageClient({
   const portalPreviewTitle = portalPreviewBlock?.title || "Родители видят прогресс ребенка в личном кабинете";
   const portalPreviewSubtitle = portalPreviewBlock?.subtitle || "Расписание, посещаемость, баланс, материалы урока и отчеты наставника — в одном месте.";
   const portalData = portalPreviewBlock?.content || {
-    studentName: "Ученик Робокс",
+    studentName: "Ученик EdCRM",
     age: "8 лет",
     course: "Робототехника LEGO",
     nextLesson: "Суббота, 12:00",
@@ -241,7 +241,7 @@ export default function LandingPageClient({
   const contactStaticMapUrl = buildYandexStaticMapUrl(contactMapMarkers, { width: 650, height: 300 });
   const contactHours = primaryBranch?.work_hours || primaryBranch?.hours || "Время работы уточняется в CRM";
   const heroLocationLabel = initialBranches && initialBranches.length > 1
-    ? `${initialBranches.length} филиала в Липецке`
+    ? `${initialBranches.length} филиала в учебном центре`
     : primaryBranch?.address || "Адреса филиалов уточняются";
 
   const homeMediaBlock = getBlock('home.media');
@@ -299,7 +299,7 @@ export default function LandingPageClient({
   const contactsMediaBlock = getBlock('contacts.media');
   const contactsMedia = resolveContactsMedia(contactsMediaBlock?.content);
 
-  const resolvedHeroImage = customHeroImage ? getMediaUrl(customHeroImage) : facilitiesMedia.mainImage ? getMediaUrl(facilitiesMedia.mainImage.path) : "/images/classroom_lipetsk.png";
+  const resolvedHeroImage = customHeroImage ? getMediaUrl(customHeroImage) : facilitiesMedia.mainImage ? getMediaUrl(facilitiesMedia.mainImage.path) : "/images/classroom.svg";
 
   // Dynamic Courses Mapping
   const coursesToRender = (initialCourses && initialCourses.length > 0)
@@ -379,7 +379,7 @@ export default function LandingPageClient({
         borderBottom: "1px solid var(--color-border)",
         position: "relative",
         overflow: "hidden",
-        background: "var(--roboks-bg)"
+        background: "var(--edcrm-bg)"
       }}>
         {/* Soft gradient blur spots */}
         <div style={{
@@ -389,7 +389,7 @@ export default function LandingPageClient({
           width: "350px",
           height: "350px",
           borderRadius: "50%",
-          background: "var(--roboks-cyan)",
+          background: "var(--edcrm-cyan)",
           opacity: 0.16,
           filter: "blur(90px)",
           pointerEvents: "none"
@@ -401,7 +401,7 @@ export default function LandingPageClient({
           width: "400px",
           height: "400px",
           borderRadius: "50%",
-          background: "var(--roboks-pink)",
+          background: "var(--edcrm-pink)",
           opacity: 0.14,
           filter: "blur(110px)",
           pointerEvents: "none"
@@ -429,7 +429,7 @@ export default function LandingPageClient({
         }}>
           {/* Hero Left Content */}
           <div style={{ display: "flex", flexDirection: "column", gap: "28px" }}>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}><span className="badge badge-blue" style={{ background: "rgba(142, 208, 221, 0.15)", color: "var(--roboks-purple)", fontWeight: 800 }}>{heroBadge}</span></div>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}><span className="badge badge-blue" style={{ background: "rgba(142, 208, 221, 0.15)", color: "var(--edcrm-purple)", fontWeight: 800 }}>{heroBadge}</span></div>
 
             <h1 style={{
               fontSize: "clamp(2.2rem, 5.5vw, 3.4rem)",
@@ -457,7 +457,7 @@ export default function LandingPageClient({
               <div className="site-hero-actions" style={{ display: "flex", flexWrap: "wrap", gap: "16px" }}>
                 <a href="#lead-form" onClick={() => triggerGoal("cta_button_clicked")}>
                   <Button variant="primary-site" style={{ 
-                    background: "var(--roboks-gradient)", 
+                    background: "var(--edcrm-gradient)",
                     height: "54px", 
                     padding: "0 32px",
                     fontWeight: 800,
@@ -630,7 +630,7 @@ export default function LandingPageClient({
         }}>
           <div style={{ textAlign: "center" }}>
             <h3 style={{ fontSize: "2.5rem", color: "var(--color-primary)", marginBottom: "4px" }}>6–14 лет</h3>
-            <p style={{ fontSize: "var(--font-small)", color: "var(--color-text-muted)", fontWeight: 600 }}>Кружок робототехники в Липецке</p>
+            <p style={{ fontSize: "var(--font-small)", color: "var(--color-text-muted)", fontWeight: 600 }}>Кружок робототехники в учебном центре</p>
           </div>
           <div style={{ textAlign: "center" }}>
             <h3 style={{ fontSize: "2.5rem", color: "var(--color-primary)", marginBottom: "4px" }}>до 8 детей</h3>
@@ -702,7 +702,7 @@ export default function LandingPageClient({
         <div className="container">
           <div style={{ textAlign: "center", marginBottom: "64px" }}>
             <h2 style={{ fontSize: "var(--font-h2)", fontFamily: "var(--font-geologica)", marginBottom: "16px" }}>
-              Курсы для детей в Липецке
+              Курсы для детей в учебном центре
             </h2>
             <p style={{ color: "var(--color-text-muted)", fontSize: "var(--font-body-lg)" }}>
               Подберите направление под возраст и интересы вашего ребенка
@@ -1103,7 +1103,7 @@ export default function LandingPageClient({
         <div className="container" style={{ padding: "0 20px" }}>
           <div style={{ textAlign: "center", marginBottom: "64px" }}>
             <h2 style={{ fontSize: "var(--font-h2)", fontFamily: "var(--font-geologica)", marginBottom: "16px" }}>
-              Расписание учебных групп в Липецке
+              Расписание учебных групп в учебном центре
             </h2>
             <p style={{ color: "var(--color-text-muted)", fontSize: "var(--font-body-lg)" }}>
               Мы подберем удобный график занятий для вашего ребенка
@@ -1165,7 +1165,7 @@ export default function LandingPageClient({
                   background: "white"
                 }}>
                   <div style={{ display: "flex", flexDirection: "column", gap: "6px", flex: "1 1 180px" }}>
-                    <span style={{ fontSize: "12px", color: "var(--roboks-pink)", fontWeight: 800 }}>Возраст: {sched.age}</span>
+                    <span style={{ fontSize: "12px", color: "var(--edcrm-pink)", fontWeight: 800 }}>Возраст: {sched.age}</span>
                     <h4 style={{ fontSize: "17px", fontWeight: 800, margin: 0, color: "var(--color-text)" }}>{sched.course}</h4>
                   </div>
                   
@@ -1179,7 +1179,7 @@ export default function LandingPageClient({
 
                   <div style={{ display: "flex", flexDirection: "column", gap: "4px", flex: "1 1 180px" }}>
                     <span style={{ fontSize: "11px", fontWeight: 700, color: "var(--color-text-muted)", textTransform: "uppercase" }}>Филиал & Преподаватель</span>
-                    <span style={{ fontSize: "13.5px", fontWeight: 600 }}>{sched.branch || "Школа Робокс"} {sched.teacher ? `• ${sched.teacher}` : ""}</span>
+                    <span style={{ fontSize: "13.5px", fontWeight: 600 }}>{sched.branch || "Школа EdCRM"} {sched.teacher ? `• ${sched.teacher}` : ""}</span>
                   </div>
 
                   <div style={{ display: "flex", alignItems: "center", gap: "16px", flex: "0 0 auto", flexWrap: "wrap" }}>
@@ -1241,12 +1241,12 @@ export default function LandingPageClient({
                 let badgeText = "Разовый";
                 
                 if (isTrial) {
-                  cardStyle.border = "2.5px solid var(--roboks-cyan)";
+                  cardStyle.border = "2.5px solid var(--edcrm-cyan)";
                   cardStyle.background = "rgba(142, 208, 221, 0.04)";
                   badgeClass = "badge-blue";
                   badgeText = "Знакомство";
                 } else if (isMonthly) {
-                  cardStyle.border = "2.5px solid var(--roboks-purple)";
+                  cardStyle.border = "2.5px solid var(--edcrm-purple)";
                   cardStyle.boxShadow = "0 16px 40px rgba(70, 62, 142, 0.08)";
                   badgeClass = "badge-purple";
                   badgeText = "Популярно";
@@ -1274,7 +1274,7 @@ export default function LandingPageClient({
                         variant={isMonthly ? "primary-site" : "secondary-site"} 
                         style={{ 
                           width: "100%", 
-                          background: isMonthly ? "var(--roboks-gradient)" : undefined,
+                          background: isMonthly ? "var(--edcrm-gradient)" : undefined,
                           border: isMonthly ? "none" : undefined,
                           color: isMonthly ? "white" : undefined,
                           fontWeight: 750
@@ -1336,7 +1336,7 @@ export default function LandingPageClient({
                         <div style={{
                           width: "100%",
                           height: "100%",
-                          background: "var(--roboks-gradient)",
+                          background: "var(--edcrm-gradient)",
                           color: "white",
                           display: "flex",
                           alignItems: "center",
@@ -1351,7 +1351,7 @@ export default function LandingPageClient({
                       <div className="bg-grid-blueprint" style={{ position: "absolute", inset: 0, opacity: 0.1, pointerEvents: "none" }} />
                     </div>
                     <h4 style={{ fontSize: "1.25rem", marginBottom: "4px", fontFamily: "var(--font-geologica)", fontWeight: 800 }}>{teacher.name}</h4>
-                    <p style={{ fontSize: "var(--font-xs)", textTransform: "uppercase", color: "var(--roboks-pink)", fontWeight: 800, marginBottom: "16px" }}>{teacher.role}</p>
+                    <p style={{ fontSize: "var(--font-xs)", textTransform: "uppercase", color: "var(--edcrm-pink)", fontWeight: 800, marginBottom: "16px" }}>{teacher.role}</p>
                     <p style={{ fontSize: "var(--font-small)", color: "var(--color-text-muted)", lineHeight: 1.5 }}>
                       «{teacher.text}»
                     </p>
@@ -1562,7 +1562,7 @@ export default function LandingPageClient({
                 <>
                   <img
                     src={contactStaticMapUrl}
-                    alt="Карта филиалов Робокс"
+                    alt="Карта филиалов EdCRM"
                     style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
                   />
                   {contactMapMarkers.map((marker, index) => (
@@ -1687,8 +1687,8 @@ export default function LandingPageClient({
               lineHeight: 1.5
             }}>
               <div style={{ fontWeight: 700, marginBottom: "4px" }}>Юридическая информация:</div>
-              <div>{orgDetails?.full_legal_name || orgDetails?.short_legal_name || "Юлдашев Рустам Хакимович (ИП)"}</div>
-              <div>ИНН: {orgDetails?.inn || "482426310695"}{orgDetails?.ogrn ? ` · ОГРНИП: ${orgDetails.ogrn}` : ""}</div>
+              <div>{orgDetails?.full_legal_name || orgDetails?.short_legal_name || "Не заполнено"}</div>
+              <div>ИНН: {orgDetails?.inn || ""}{orgDetails?.ogrn ? ` · ОГРНИП: ${orgDetails.ogrn}` : ""}</div>
             </div>
           </div>
         </div>

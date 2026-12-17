@@ -1,25 +1,25 @@
 import React from "react";
 import Link from "next/link";
 import { Button } from "@robotics-crm/ui";
-import { Lightbulb, ArrowLeft, Check, Compass } from "lucide-react";
+import { Code, ArrowLeft, Check, Compass } from "lucide-react";
 import { publicSiteUrl } from "@/shared/config/public-site";
 import { buildPublicMetadata, safeJsonLdStringify } from "@/shared/seo/public-metadata";
 
 export const metadata = buildPublicMetadata({
-  title: "Обучение схемотехнике и Arduino для детей в Липецке",
-  description: "Курсы робототехники и схемотехники на базе Arduino для детей и подростков 10–15 лет в Липецке. Сборка электронных схем и программирование микроконтроллеров с нуля.",
-  path: "/arduino-dlya-detey-lipetsk",
+  title: "Курсы Python для детей в учебном центре | Обучение программированию",
+  description: "Курсы программирования на Python для детей и подростков 10–14 лет в учебном центре. Практика написания кода, разработка чат-ботов и логических программ с нуля.",
+  path: "/python-dlya-detey",
 });
 
-export default function ArduinoPage() {
+export default function PythonPage() {
   const jsonLdCourse = {
     "@context": "https://schema.org",
     "@type": "Course",
-    "name": "Arduino и схемотехника для детей в Липецке",
-    "description": "Практический курс обучения основам электроники, конструирования электронных схем и программирования плат Arduino на языке C/C++.",
+    "name": "Программирование на Python для детей в учебном центре",
+    "description": "Практический курс обучения программированию на языке Python для школьников от 10 до 14 лет.",
     "provider": {
       "@type": "EducationalOrganization",
-      "name": "Робокс Липецк",
+      "name": "EdCRM",
       "sameAs": publicSiteUrl("/")
     }
   };
@@ -37,8 +37,8 @@ export default function ArduinoPage() {
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "Arduino",
-        "item": publicSiteUrl("/arduino-dlya-detey-lipetsk")
+        "name": "Python",
+        "item": publicSiteUrl("/python-dlya-detey")
       }
     ]
   };
@@ -63,17 +63,17 @@ export default function ArduinoPage() {
           
           <div style={{ display: "flex", gap: "16px", alignItems: "center", marginBottom: "16px" }}>
             <div style={{ background: "var(--color-primary-soft)", color: "var(--color-primary)", padding: "10px", borderRadius: "10px" }}>
-              <Lightbulb size={28} />
+              <Code size={28} />
             </div>
-            <span className="badge badge-blue" style={{ fontWeight: 800 }}>Возраст 10–15 лет</span>
+            <span className="badge badge-blue" style={{ fontWeight: 800 }}>Возраст 10–14 лет</span>
           </div>
 
           <h1 style={{ fontSize: "var(--font-h1)", fontFamily: "var(--font-geologica)", lineHeight: 1.2, marginBottom: "20px" }}>
-            Курсы Arduino и схемотехники в Липецке
+            Курсы Python для школьников в учебном центре
           </h1>
           
           <p style={{ fontSize: "var(--font-body-lg)", color: "var(--color-text-muted)", lineHeight: 1.6, marginBottom: "32px" }}>
-            Ребята собирают реальные электронные цепи без пайки на макетных платах, программируют микроконтроллеры на языке C/C++ и создают свои первые умные устройства.
+            Профессиональное программирование на одном из самых популярных языков мира. Дети изучают реальный синтаксис, пишут консольные программы и проектируют умных Telegram-ботов.
           </p>
 
           <Link href="/#lead-form">
@@ -92,10 +92,10 @@ export default function ArduinoPage() {
             <h2 style={{ fontSize: "var(--font-h2)", fontFamily: "var(--font-geologica)", marginBottom: "20px" }}>Чему научится ребёнок</h2>
             <div style={{ display: "grid", gap: "16px" }}>
               {[
-                "Понимать законы физики: электрический ток, сопротивление, напряжение, закон Ома на практике;",
-                "Проектировать схемы без пайки с использованием резисторов, светодиодов, транзисторов и сенсоров;",
-                "Программировать контроллеры Arduino на языке C/C++ (управление пинами, условиями, циклами);",
-                "Создавать системы автоматики: умный свет, автоматический полив растений, системы сигнализации."
+                "Писать чистый текстовый синтаксис языка Python (переменные, типы данных, списки, кортежи);",
+                "Использовать циклы `for`/`while` и условные конструкции `if`-`elif`-`else` для управления поведением программ;",
+                "Проектировать собственные функции и подключать сторонние библиотеки (например, `telebot` или `random`);",
+                "Разрабатывать логику работы с API и создавать настоящих интерактивных ботов."
               ].map((text, i) => (
                 <div key={i} style={{ display: "flex", gap: "12px", alignItems: "flex-start" }}>
                   <Check size={18} style={{ color: "var(--color-success)", flexShrink: 0, marginTop: "3px" }} />
@@ -110,20 +110,20 @@ export default function ArduinoPage() {
             <h3 style={{ fontSize: "var(--font-h3)", fontFamily: "var(--font-geologica)", marginBottom: "16px" }}>Программа первого месяца обучения</h3>
             <div style={{ display: "grid", gap: "16px" }}>
               <div>
-                <div style={{ fontWeight: 800, fontSize: "var(--font-small)", color: "var(--color-primary)", marginBottom: "4px" }}>Урок 1: Управление светодиодом (Blink)</div>
-                <div style={{ fontSize: "var(--font-small)", color: "var(--color-text-muted)" }}>Знакомство с макетной платой, микроконтроллером Arduino Uno. Сборка первой цепи и написание программы мигания.</div>
+                <div style={{ fontWeight: 800, fontSize: "var(--font-small)", color: "var(--color-primary)", marginBottom: "4px" }}>Урок 1: Синтаксис и первая консольная программа</div>
+                <div style={{ fontSize: "var(--font-small)", color: "var(--color-text-muted)" }}>Знакомство с Python, установкой окружения VS Code. Вывод текста и ввод данных от пользователя.</div>
               </div>
               <div>
-                <div style={{ fontWeight: 800, fontSize: "var(--font-small)", color: "var(--color-primary)", marginBottom: "4px" }}>Урок 2: Светофор (Аналоговый и цифровой сигнал)</div>
-                <div style={{ fontSize: "var(--font-small)", color: "var(--color-text-muted)" }}>Создание схемы трехцветного светофора. Программирование последовательного переключения фаз на C/C++.</div>
+                <div style={{ fontWeight: 800, fontSize: "var(--font-small)", color: "var(--color-primary)", marginBottom: "4px" }}>Урок 2: Разработка логической игры «Угадай число»</div>
+                <div style={{ fontSize: "var(--font-small)", color: "var(--color-text-muted)" }}>Создание алгоритма сравнения чисел с использованием генератора случайных значений и цикла `while`.</div>
               </div>
               <div>
-                <div style={{ fontWeight: 800, fontSize: "var(--font-small)", color: "var(--color-primary)", marginBottom: "4px" }}>Урок 3: Датчик освещенности (Фоторезистор)</div>
-                <div style={{ fontSize: "var(--font-small)", color: "var(--color-text-muted)" }}>Создание прототипа «Умного уличного фонаря», который автоматически зажигается с наступлением темноты.</div>
+                <div style={{ fontWeight: 800, fontSize: "var(--font-small)", color: "var(--color-primary)", marginBottom: "4px" }}>Урок 3: Работа со списками и текстовыми данными</div>
+                <div style={{ fontSize: "var(--font-small)", color: "var(--color-text-muted)" }}>Написание программы-помощника для управления личными делами. Хранение, удаление и добавление записей.</div>
               </div>
               <div>
-                <div style={{ fontWeight: 800, fontSize: "var(--font-small)", color: "var(--color-primary)", marginBottom: "4px" }}>Урок 4: Автоматический полив растений</div>
-                <div style={{ fontSize: "var(--font-small)", color: "var(--color-text-muted)" }}>Интеграция датчика влажности почвы и водяного насоса (помпы) для полива цветка при высыхании земли. Защита проекта.</div>
+                <div style={{ fontWeight: 800, fontSize: "var(--font-small)", color: "var(--color-primary)", marginBottom: "4px" }}>Урок 4: Введение в разработку Telegram-бота</div>
+                <div style={{ fontSize: "var(--font-small)", color: "var(--color-text-muted)" }}>Подключение библиотеки `pyTelegramBotAPI`, регистрация бота в BotFather и запуск первого простого эхо-бота.</div>
               </div>
             </div>
           </div>
@@ -134,24 +134,24 @@ export default function ArduinoPage() {
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
               <div style={{ background: "white", padding: "20px", borderRadius: "12px", border: "1px solid var(--color-border)" }}>
                 <div style={{ fontSize: "12px", color: "var(--color-text-muted)", textTransform: "uppercase", fontWeight: 700, marginBottom: "4px" }}>Расписание</div>
-                <div style={{ fontWeight: 800, fontSize: "15px" }}>Суббота 15:00</div>
+                <div style={{ fontWeight: 800, fontSize: "15px" }}>Суббота 12:00</div>
               </div>
               <div style={{ background: "white", padding: "20px", borderRadius: "12px", border: "1px solid var(--color-border)" }}>
                 <div style={{ fontSize: "12px", color: "var(--color-text-muted)", textTransform: "uppercase", fontWeight: 700, marginBottom: "4px" }}>Стоимость абонемента</div>
-                <div style={{ fontWeight: 800, fontSize: "15px" }}>5 200 ₽ / месяц (4 занятия по 90 мин)</div>
+                <div style={{ fontWeight: 800, fontSize: "15px" }}>4 800 ₽ / месяц (4 занятия по 90 мин)</div>
               </div>
             </div>
           </div>
 
           {/* CTA Footer */}
           <div style={{ textAlign: "center", borderTop: "1px solid var(--color-border)", paddingTop: "40px" }}>
-            <h4 style={{ fontSize: "1.2rem", fontWeight: 700, marginBottom: "16px" }}>Записаться на пробный урок</h4>
+            <h4 style={{ fontSize: "1.2rem", fontWeight: 700, marginBottom: "16px" }}>Записаться на пробное занятие</h4>
             <p style={{ fontSize: "var(--font-small)", color: "var(--color-text-muted)", marginBottom: "24px" }}>
-              Вся электроника, датчики и контроллеры предоставляются школой бесплатно во время урока.
+              Занятие проходит на удобных компьютерах под чутким руководством наставника. Опыт программирования не требуется!
             </p>
             <Link href="/#lead-form">
               <Button variant="primary-site" style={{ background: "var(--color-accent)" }}>
-                Зарегистрироваться на урок
+                Подать заявку
               </Button>
             </Link>
           </div>

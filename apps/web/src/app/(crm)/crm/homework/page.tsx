@@ -78,7 +78,7 @@ export default function HomeworkPage() {
       try {
         setLoading(true);
         // Get org
-        const orgRes = await supabase.from("organizations").select("id").eq("slug", "robotics-lipetsk").single() as any;
+        const orgRes = await supabase.from("organizations").select("id").eq("slug", "education-center").single() as any;
         if (!orgRes.data) throw new Error("Organization not found");
         setOrgId(orgRes.data.id);
 

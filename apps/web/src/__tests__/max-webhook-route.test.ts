@@ -166,7 +166,7 @@ beforeEach(() => {
     guardianId: "guardian-1",
     publicId: `public-${invoiceId}`,
     tokenHash: `hash-${invoiceId}`,
-    payUrl: `https://xn--48-9kc0bsblm.xn--p1ai/pay/public-${invoiceId}`,
+    payUrl: `http://localhost:3000/pay/public-${invoiceId}`,
     reused: true,
   }));
   mocks.createSupabaseAdminClient.mockReturnValue(createAdminMock());
@@ -201,7 +201,7 @@ describe("MAX webhook request_contact", () => {
       expect.objectContaining({
         userId: "456",
         chatId: "123",
-        text: "Готово! MAX привязан к личному кабинету Робокс.",
+        text: "Готово! MAX привязан к личному кабинету EdCRM.",
         inlineKeyboardButtons: expect.arrayContaining([
           [expect.objectContaining({ type: "message", text: "Мои счета", payload: "Мои счета" })],
         ]),
@@ -236,7 +236,7 @@ describe("MAX webhook request_contact", () => {
     expect(mocks.sendMaxMessage).not.toHaveBeenCalledWith(
       "max-test-token",
       expect.objectContaining({
-        text: "Готово! MAX привязан к личному кабинету Робокс.",
+        text: "Готово! MAX привязан к личному кабинету EdCRM.",
       }),
     );
   });
@@ -254,7 +254,7 @@ describe("MAX webhook request_contact", () => {
     expect(mocks.sendMaxMessage).toHaveBeenCalledWith(
       "max-test-token",
       expect.objectContaining({
-        text: "Готово! MAX привязан к личному кабинету Робокс.",
+        text: "Готово! MAX привязан к личному кабинету EdCRM.",
       }),
     );
   });
@@ -294,10 +294,10 @@ describe("MAX webhook request_contact", () => {
       expect.objectContaining({
         userId: "456",
         chatId: "123",
-        text: "Готово! MAX привязан к личному кабинету Робокс.",
+        text: "Готово! MAX привязан к личному кабинету EdCRM.",
         inlineKeyboardButtons: expect.arrayContaining([
           [expect.objectContaining({ type: "message", text: "Мои счета", payload: "Мои счета" })],
-          [expect.objectContaining({ type: "link", text: "Личный кабинет", url: "https://xn--48-9kc0bsblm.xn--p1ai/parent" })],
+          [expect.objectContaining({ type: "link", text: "Личный кабинет", url: "http://localhost:3000/parent" })],
           [expect.objectContaining({ type: "message", text: "Помощь", payload: "Помощь" })],
         ]),
       }),
@@ -347,7 +347,7 @@ describe("MAX webhook request_contact", () => {
 
     expect(response.status).toBe(200);
     expect(mocks.createOrReuseInvoicePaymentLink).toHaveBeenCalledTimes(1);
-    expect(mocks.createOrReuseInvoicePaymentLink).toHaveBeenCalledWith("open", { origin: "https://xn--48-9kc0bsblm.xn--p1ai" });
+    expect(mocks.createOrReuseInvoicePaymentLink).toHaveBeenCalledWith("open", { origin: "http://localhost:3000" });
     expect(mocks.createOrReuseInvoicePaymentLink).not.toHaveBeenCalledWith("paid", expect.anything());
     expect(mocks.createOrReuseInvoicePaymentLink).not.toHaveBeenCalledWith("cancelled", expect.anything());
     expect(mocks.createOrReuseInvoicePaymentLink).not.toHaveBeenCalledWith("other", expect.anything());
@@ -356,7 +356,7 @@ describe("MAX webhook request_contact", () => {
       expect.objectContaining({
         text: expect.stringContaining("July"),
         inlineKeyboardButtons: expect.arrayContaining([
-          [expect.objectContaining({ type: "link", text: "Оплатить 3 500 ₽", url: "https://xn--48-9kc0bsblm.xn--p1ai/pay/public-open" })],
+          [expect.objectContaining({ type: "link", text: "Оплатить 3 500 ₽", url: "http://localhost:3000/pay/public-open" })],
         ]),
       }),
     );
@@ -382,7 +382,7 @@ describe("MAX webhook request_contact", () => {
       guardianId: "guardian-1",
       publicId: "stable-public-id",
       tokenHash: "stable-hash",
-      payUrl: "https://xn--48-9kc0bsblm.xn--p1ai/pay/stable-public-id",
+      payUrl: "http://localhost:3000/pay/stable-public-id",
       reused: true,
     });
 
@@ -404,7 +404,7 @@ describe("MAX webhook request_contact", () => {
       "max-test-token",
       expect.objectContaining({
         inlineKeyboardButtons: expect.arrayContaining([
-          [expect.objectContaining({ url: "https://xn--48-9kc0bsblm.xn--p1ai/pay/stable-public-id" })],
+          [expect.objectContaining({ url: "http://localhost:3000/pay/stable-public-id" })],
         ]),
       }),
     );
@@ -454,7 +454,7 @@ describe("MAX webhook request_contact", () => {
     expect(mocks.sendMaxMessage).toHaveBeenCalledWith(
       "max-test-token",
       expect.objectContaining({
-        text: "Через бот Робокс можно:\n• посмотреть ближайшие занятия и отработки;\n• проверить текущие счета;\n• перейти к оплате;\n• открыть личный кабинет.\n\nПо вопросам напишите администратору школы.",
+        text: "Через бот EdCRM можно:\n• посмотреть ближайшие занятия и отработки;\n• проверить текущие счета;\n• перейти к оплате;\n• открыть личный кабинет.\n\nПо вопросам напишите администратору школы.",
       }),
     );
   });

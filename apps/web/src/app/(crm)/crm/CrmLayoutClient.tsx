@@ -1,5 +1,7 @@
 "use client";
 
+import { getBrandConfig } from "@/shared/config/brand";
+
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -110,8 +112,8 @@ export default function CrmLayout({
           {/* Logo */}
           <Link href="/crm" style={{ display: "flex", alignItems: "center", gap: "10px", padding: "0 8px", textDecoration: "none" }}>
             <img 
-              src="/api/crm/media?path=branding/roboks-logo.svg" 
-              alt="Робокс" 
+              src={getBrandConfig().logo}
+              alt={getBrandConfig().name}
               style={{ width: "32px", height: "32px", objectFit: "contain" }}
               onError={(e) => {
                 // Fallback to stylized letter P
@@ -124,7 +126,7 @@ export default function CrmLayout({
               width: "32px",
               height: "32px",
               borderRadius: "8px",
-              background: "var(--roboks-gradient)",
+              background: "var(--edcrm-gradient)",
               display: "none",
               alignItems: "center",
               justifyContent: "center",
@@ -135,7 +137,7 @@ export default function CrmLayout({
               Р
             </div>
             <span style={{ fontWeight: 900, fontSize: "1.2rem", fontFamily: "var(--font-geologica)", color: "var(--color-text)" }}>
-              Робокс<span style={{ color: "var(--roboks-pink)" }}>.</span>
+              {getBrandConfig().name}<span style={{ color: "var(--edcrm-pink)" }}>.</span>
             </span>
           </Link>
 
@@ -193,7 +195,7 @@ export default function CrmLayout({
             </div>
             <div style={{ display: "flex", flexDirection: "column" }}>
               <span style={{ fontWeight: 700, color: "var(--color-text)", fontSize: "13px" }}>Менеджер</span>
-              <span style={{ fontSize: "11px", color: "var(--color-text-muted)" }}>Липецк (Основной)</span>
+              <span style={{ fontSize: "11px", color: "var(--color-text-muted)" }}>Учебный центр</span>
             </div>
           </div>
           
@@ -316,7 +318,7 @@ export default function CrmLayout({
               borderRadius: "6px",
               border: "1px solid var(--color-border)"
             }}>
-              Робототехника Липецк
+              {getBrandConfig().name}
             </div>
           </div>
         </header>

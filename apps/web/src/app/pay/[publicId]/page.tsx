@@ -39,7 +39,7 @@ export default async function PublicPayPage({ params }: { params: Promise<{ publ
     <main style={{ minHeight: "100vh", background: "#F8FAFC", display: "grid", placeItems: "center", padding: "24px" }}>
       <section style={{ width: "100%", maxWidth: "460px", background: "white", border: "1px solid #E5E7EB", borderRadius: "12px", padding: "28px", display: "grid", gap: "18px", boxShadow: "0 16px 40px rgba(15,23,42,0.08)" }}>
         <div>
-          <div style={{ fontSize: "13px", fontWeight: 800, color: "#463E8E", textTransform: "uppercase" }}>Робокс</div>
+          <div style={{ fontSize: "13px", fontWeight: 800, color: "#463E8E", textTransform: "uppercase" }}>EdCRM</div>
           <h1 style={{ margin: "8px 0 0", fontSize: "28px", lineHeight: 1.15 }}>Оплата счета</h1>
         </div>
 
@@ -52,7 +52,7 @@ export default async function PublicPayPage({ params }: { params: Promise<{ publ
             <div style={{ display: "grid", gap: "10px", fontSize: "14px" }}>
               <div>
                 <div style={{ color: "#64748B", fontSize: "12px", fontWeight: 700 }}>Счет</div>
-                <div style={{ fontWeight: 800 }}>{invoice.title || "Счет Робокс"}</div>
+                <div style={{ fontWeight: 800 }}>{invoice.title || "Счет EdCRM"}</div>
               </div>
               <div>
                 <div style={{ color: "#64748B", fontSize: "12px", fontWeight: 700 }}>Сумма</div>

@@ -12,7 +12,7 @@ export async function GET() {
     const { data: org } = await supabase
       .from("organizations")
       .select("id")
-      .eq("slug", process.env.DEFAULT_ORG_SLUG || "robotics-lipetsk")
+      .eq("slug", process.env.DEFAULT_ORG_SLUG || "education-center")
       .single();
 
     if (!org) {

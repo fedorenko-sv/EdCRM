@@ -13,7 +13,7 @@ import { createSupabaseAdminClient } from "@/shared/db/supabase/admin";
 import { isMaxEventEnabled } from "@/lib/bots/max/events";
 import { checkRateLimit, rateLimitResponse, requestFingerprint } from "@/lib/security/rate-limit";
 
-const PUBLIC_APP_URL = "https://xn--48-9kc0bsblm.xn--p1ai";
+const PUBLIC_APP_URL = "http://localhost:3000";
 
 type MaxWebhookStage =
   | "received"
@@ -183,7 +183,7 @@ async function sendMainMenu(admin: ReturnType<typeof createSupabaseAdminClient>,
   await sendMaxMessage(settings.bot_token_secret, {
     userId,
     chatId,
-    text: "Готово! MAX привязан к личному кабинету Робокс.",
+    text: "Готово! MAX привязан к личному кабинету EdCRM.",
     inlineKeyboardButtons: mainMenuButtons(),
   });
   logMaxSelfServiceEvent({ requestId, updateType, action: "menu", accountLinked: true, result: "menu_sent" });
@@ -200,7 +200,7 @@ async function sendHelp(admin: ReturnType<typeof createSupabaseAdminClient>, set
   await sendMaxMessage(settings.bot_token_secret, {
     userId,
     chatId,
-    text: "Через бот Робокс можно:\n• посмотреть ближайшие занятия и отработки;\n• проверить текущие счета;\n• перейти к оплате;\n• открыть личный кабинет.\n\nПо вопросам напишите администратору школы.",
+    text: "Через бот EdCRM можно:\n• посмотреть ближайшие занятия и отработки;\n• проверить текущие счета;\n• перейти к оплате;\n• открыть личный кабинет.\n\nПо вопросам напишите администратору школы.",
     inlineKeyboardButtons: mainMenuButtons(),
   });
   logMaxSelfServiceEvent({ requestId, updateType, action: "help", accountLinked: true, result: "help_sent" });
@@ -391,7 +391,7 @@ async function handleContact(admin: ReturnType<typeof createSupabaseAdminClient>
 
   if (!guardian) {
     logMaxWebhookEvent({ requestId, update, updateType, stage: "user_not_found" });
-    await sendMaxMessage(settings.bot_token_secret, { userId: externalUserId, chatId, text: "Этот номер не найден в базе Робокс. Напишите администратору школы." });
+    await sendMaxMessage(settings.bot_token_secret, { userId: externalUserId, chatId, text: "Этот номер не найден в базе EdCRM. Напишите администратору школы." });
     return;
   }
   logMaxWebhookEvent({ requestId, update, updateType, stage: "guardian_found" });
@@ -422,7 +422,7 @@ async function handleContact(admin: ReturnType<typeof createSupabaseAdminClient>
   await sendMaxMessage(settings.bot_token_secret, {
     userId: externalUserId,
     chatId,
-    text: "Готово! MAX привязан к личному кабинету Робокс.",
+    text: "Готово! MAX привязан к личному кабинету EdCRM.",
     inlineKeyboardButtons: mainMenuButtons(),
   });
 }

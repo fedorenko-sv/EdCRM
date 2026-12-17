@@ -1,3 +1,4 @@
+import { getBrandConfig } from "@/shared/config/brand";
 import React from "react";
 import Link from "next/link";
 import Script from "next/script";
@@ -26,23 +27,23 @@ export default async function PublicLayout({
   const ymId = process.env.NEXT_PUBLIC_YANDEX_METRIKA_ID;
   const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
-  let phone = "+7 994 777-48-48";
-  let email = "robokslip48@mail.ru";
-  let shortLegalName = "ИП Юлдашев Рустам Хакимович";
-  let fullLegalName = "Юлдашев Рустам Хакимович (ИП)";
-  let inn = "482426310695";
-  let legalAddress = "398057, Россия, Липецкая область, Липецк, ул. Артемова, 5а, 126";
-  let bankName = 'АО "АЛЬФА-БАНК"';
-  let account = "40802810102930009628";
-  let bik = "044525593";
-  let corrAccount = "30101810200000000593";
+  let phone = "";
+  let email = "";
+  let shortLegalName = "";
+  let fullLegalName = "";
+  let inn = "";
+  let legalAddress = "";
+  let bankName = "";
+  let account = "";
+  let bik = "";
+  let corrAccount = "";
   
   let showLegalName = true;
   let showInn = true;
   let showBankRequisites = false;
   let showBranchAddresses = true;
   let showLegalAddress = false;
-  let copyrightText = "© {year} Робокс Липецк. Все права защищены.";
+  let copyrightText = `© {year} ${getBrandConfig().name}. Все права защищены.`;
   let socials = { vk: "", telegram: "", whatsapp: "" };
   let documentLinks = [
     { title: "Реквизиты", href: "/legal", enabled: true, sortOrder: 10 },
@@ -57,20 +58,21 @@ export default async function PublicLayout({
   let footerLinks: PublicNavLink[] = defaultFooterLinks;
   let branches: any[] = [];
 
-  let brandName = "Робокс";
-  let brandLogo = "branding/roboks-logo.svg";
-  let logoAlt = "Робокс — школа робототехники и программирования в Липецке";
+  let brandName = getBrandConfig().name;
+  let brandLogo = getBrandConfig().logo;
+  let logoAlt = getBrandConfig().name;
   let logoDisplay = "full";
 
   try {
     const supabase = createSupabaseAdminClient();
     const { data: org } = await supabase
       .from("organizations")
-      .select("id, phone, email, short_legal_name, full_legal_name, inn, legal_address, bank_name, account_number, bik, correspondent_account")
+      .select("id, name, phone, email, short_legal_name, full_legal_name, inn, legal_address, bank_name, account_number, bik, correspondent_account")
       .eq("slug", getPublicSiteConfig().organizationSlug)
       .single();
 
     if (org) {
+      if (org.name) brandName = org.name;
       if (org.phone) phone = org.phone;
       if (org.email) email = org.email;
       if (org.short_legal_name) shortLegalName = org.short_legal_name;
@@ -224,7 +226,7 @@ export default async function PublicLayout({
                 </span>
               </div>
               <p style={{ color: "#9CA3AF", fontSize: "var(--font-small)", maxWidth: "250px" }}>
-                Современная школа инженерного мышления и робототехники для детей 6–14 лет в Липецке.
+                Современная школа инженерного мышления и робототехники для детей 6–14 лет в учебном центре.
               </p>
               
               {/* Social links */}

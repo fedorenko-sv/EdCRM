@@ -231,12 +231,12 @@ export async function sendMaxMessage(token: string, input: MaxMessageInput) {
 
 export function buildPayInvoiceMessage(payload: { title?: string; amount?: number; payUrl?: string }) {
   const amount = Number(payload.amount || 0).toLocaleString("ru-RU");
-  return `Робокс: выставлен счёт ${payload.title || "на обучение"} на сумму ${amount} ₽.`;
+  return `EdCRM: выставлен счёт ${payload.title || "на обучение"} на сумму ${amount} ₽.`;
 }
 
 export function buildRequestContactMessage() {
   return {
-    text: "Здравствуйте! Чтобы привязать личный кабинет Робокс, отправьте контакт через кнопку ниже.",
+    text: "Здравствуйте! Чтобы привязать личный кабинет EdCRM, отправьте контакт через кнопку ниже.",
     attachments: [
       {
         type: "inline_keyboard",

@@ -285,7 +285,7 @@ export default function ParentDashboard() {
               Здравствуйте{displayParentName ? `, ${displayParentName}` : ""}!
             </h1>
             <p style={{ fontSize: "var(--font-small)", color: "var(--color-text-muted)" }}>
-              Рады видеть вас в кабинете инженерной школы Робокс!
+              Рады видеть вас в кабинете инженерной школы EdCRM!
             </p>
           </div>
         </div>

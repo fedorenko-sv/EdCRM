@@ -6,20 +6,20 @@ import { publicSiteUrl } from "@/shared/config/public-site";
 import { buildPublicMetadata, safeJsonLdStringify } from "@/shared/seo/public-metadata";
 
 export const metadata = buildPublicMetadata({
-  title: "Программирование для детей в Липецке | Обучение IT с нуля",
-  description: "Курсы программирования для детей и подростков 7–14 лет в Липецке. Изучение Scratch, Python, алгоритмов и веб-разработки. Запишитесь на бесплатное пробное занятие!",
-  path: "/programmirovanie-dlya-detey-lipetsk",
+  title: "Программирование для детей в учебном центре | Обучение IT с нуля",
+  description: "Курсы программирования для детей и подростков 7–14 лет в учебном центре. Изучение Scratch, Python, алгоритмов и веб-разработки. Запишитесь на бесплатное пробное занятие!",
+  path: "/programmirovanie-dlya-detey",
 });
 
 export default function ProgrammirovaniePage() {
   const jsonLdCourse = {
     "@context": "https://schema.org",
     "@type": "Course",
-    "name": "Программирование Scratch и Python для детей в Липецке",
+    "name": "Программирование Scratch и Python для детей в учебном центре",
     "description": "Практическое обучение основам логики, алгоритмов и программирования на Scratch и Python для детей от 7 до 14 лет.",
     "provider": {
       "@type": "EducationalOrganization",
-      "name": "Робокс Липецк",
+      "name": "EdCRM",
       "sameAs": publicSiteUrl("/")
     }
   };
@@ -38,7 +38,7 @@ export default function ProgrammirovaniePage() {
         "@type": "ListItem",
         "position": 2,
         "name": "Программирование",
-        "item": publicSiteUrl("/programmirovanie-dlya-detey-lipetsk")
+        "item": publicSiteUrl("/programmirovanie-dlya-detey")
       }
     ]
   };
@@ -69,7 +69,7 @@ export default function ProgrammirovaniePage() {
           </div>
 
           <h1 style={{ fontSize: "var(--font-h1)", fontFamily: "var(--font-geologica)", lineHeight: 1.2, marginBottom: "20px" }}>
-            Курсы программирования для детей в Липецке
+            Курсы программирования для детей в учебном центре
           </h1>
           
           <p style={{ fontSize: "var(--font-body-lg)", color: "var(--color-text-muted)", lineHeight: 1.6, marginBottom: "32px" }}>
@@ -97,7 +97,7 @@ export default function ProgrammirovaniePage() {
                   <h3 style={{ fontSize: "1.2rem", fontWeight: 700, margin: 0, display: "flex", alignItems: "center", gap: "8px" }}>
                     <Gamepad2 size={20} style={{ color: "var(--color-primary)" }} /> Scratch (7–11 лет)
                   </h3>
-                  <Link href="/scratch-dlya-detey-lipetsk" style={{ fontSize: "12px", color: "var(--color-primary)", fontWeight: 600 }}>Подробнее о Scratch →</Link>
+                  <Link href="/scratch-dlya-detey" style={{ fontSize: "12px", color: "var(--color-primary)", fontWeight: 600 }}>Подробнее о Scratch →</Link>
                 </div>
                 <p style={{ fontSize: "var(--font-small)", color: "var(--color-text-muted)", marginBottom: "12px" }}>
                   Идеальный старт для новичков. Визуальные блоки помогают легко усвоить циклы, переменные и логику, создавая свои первые игры и интерактивные анимации.
@@ -110,7 +110,7 @@ export default function ProgrammirovaniePage() {
                   <h3 style={{ fontSize: "1.2rem", fontWeight: 700, margin: 0, display: "flex", alignItems: "center", gap: "8px" }}>
                     <Code size={20} style={{ color: "var(--color-primary)" }} /> Python (10–14 лет)
                   </h3>
-                  <Link href="/python-dlya-detey-lipetsk" style={{ fontSize: "12px", color: "var(--color-primary)", fontWeight: 600 }}>Подробнее о Python →</Link>
+                  <Link href="/python-dlya-detey" style={{ fontSize: "12px", color: "var(--color-primary)", fontWeight: 600 }}>Подробнее о Python →</Link>
                 </div>
                 <p style={{ fontSize: "var(--font-small)", color: "var(--color-text-muted)", marginBottom: "12px" }}>
                   Переход к профессиональному текстовому языку. Ребята пишут реальный синтаксис кода, создавая консольные приложения, парсеры и умных Telegram ботов.

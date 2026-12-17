@@ -20,27 +20,27 @@ describe("public SEO configuration", () => {
     expect(publicSiteUrl("/contacts")).toBe("https://example-school.ru/contacts");
   });
 
-  it("falls back to the current production punycode host", () => {
+  it("falls back to the neutral local host", () => {
     vi.stubEnv("NEXT_PUBLIC_APP_URL", "");
-    expect(getPublicSiteConfig().origin).toBe("https://xn--48-9kc0bsblm.xn--p1ai");
+    expect(getPublicSiteConfig().origin).toBe("http://localhost:3000");
   });
 
   it("adds the brand exactly once and builds canonical, social cards and favicon", () => {
     vi.stubEnv("NEXT_PUBLIC_APP_URL", "https://example-school.ru");
     const metadata = buildPublicMetadata({
-      title: "Курсы робототехники | Робокс Липецк",
+      title: "Курсы робототехники | EdCRM",
       description: "Описание страницы",
       path: "/courses",
       image: "/images/social.webp",
     });
 
-    expect(metadata.title).toBe("Курсы робототехники — Робокс");
-    expect(String(metadata.title).match(/Робокс/g)).toHaveLength(1);
+    expect(metadata.title).toBe("Курсы робототехники — EdCRM");
+    expect(String(metadata.title).match(/EdCRM/g)).toHaveLength(1);
     expect(metadata.alternates?.canonical).toBe("https://example-school.ru/courses");
     expect(metadata.openGraph?.url).toBe("https://example-school.ru/courses");
     expect(JSON.stringify(metadata.openGraph?.images)).toContain("https://example-school.ru/images/social.webp");
     expect(metadata.twitter?.card).toBe("summary_large_image");
-    expect(JSON.stringify(metadata.icons)).toContain("/favicon.ico");
+    expect(JSON.stringify(metadata.icons)).toContain("/favicon.svg");
   });
 
   it("uses the same origin in sitemap and robots", () => {
@@ -52,7 +52,7 @@ describe("public SEO configuration", () => {
   it("builds JSON-LD from actual values and escapes closing script input", () => {
     vi.stubEnv("NEXT_PUBLIC_APP_URL", "https://example-school.ru");
     const jsonLd = buildOrganizationJsonLd({
-      name: "Робокс",
+      name: "EdCRM",
       description: "Школа </script><script>alert(1)</script>",
       phone: "+7 000 000-00-00",
       address: "Тестовый адрес",
@@ -71,9 +71,9 @@ describe("public SEO configuration", () => {
 
   it("provides safe home metadata when the database block is unavailable", () => {
     expect(resolveHomeSeo(null)).toMatchObject({
-      title: "Робототехника и программирование для детей в Липецке",
+      title: "Робототехника и программирование для детей в учебном центре",
       description: expect.stringContaining("Курсы робототехники"),
-      image: "/og-default.webp",
+      image: "/og-default.svg",
     });
   });
 
@@ -89,6 +89,6 @@ describe("public SEO configuration", () => {
       path.join(root, "src/app/sitemap.ts"),
       ...publicSources,
     ].map((file) => fs.readFileSync(file, "utf8")).join("\n");
-    expect(sources).not.toContain("robotics-lipetsk.ru");
+    expect(sources).not.toContain("example.com");
   });
 });

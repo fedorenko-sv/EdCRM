@@ -5,8 +5,8 @@ import fs from "node:fs";
 import path from "node:path";
 
 const authUserId = "94000000-0000-4000-8000-000000000002";
-const legacyProfileId = "a2222222-e222-3333-4444-555555555555";
-const organizationId = "a3848a60-a292-491a-85eb-7f2824cf4e77";
+const legacyProfileId = "10000000-e222-3333-4444-555555555555";
+const organizationId = "10000000-0000-4000-8000-000000000001";
 const read = (relative: string) => fs.readFileSync(path.resolve(process.cwd(), relative), "utf8");
 
 describe("staff auth context", () => {

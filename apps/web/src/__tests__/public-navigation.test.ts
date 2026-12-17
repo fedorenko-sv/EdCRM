@@ -33,17 +33,12 @@ describe("editable public navigation", () => {
     expect(layout).not.toContain('href="/teachers"');
   });
 
-  it("exposes the site.navigation editor in CRM and seeds defaults idempotently", () => {
+  it("exposes the site.navigation editor in CRM", () => {
     const crmSite = read("src/app/(crm)/crm/site/page.tsx");
-    const migration = read("../../supabase/migrations/20260709000001_site_navigation.sql");
 
     expect(crmSite).toContain('"navigation"');
     expect(crmSite).toContain('"site.navigation"');
     expect(crmSite).toContain("headerNavLinks");
     expect(crmSite).toContain("footerNavLinks");
-    expect(migration).toContain("'site.navigation'");
-    expect(migration.toLowerCase()).toContain("on conflict (organization_id, page_slug, block_key) do nothing");
-    expect(migration).toContain('"/#teachers"');
-    expect(migration).not.toContain('"/crm');
   });
 });

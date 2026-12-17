@@ -10,11 +10,11 @@ describe("Alfabank payment flow production hotfixes", () => {
       requestOrigin,
       invoiceId: "invoice-1",
       paymentId: "payment-1",
-      publicAppUrl: "https://робокс48.рф",
+      publicAppUrl: "https://example.com",
       nodeEnv: "production",
     });
 
-    expect(url).toBe("https://xn--48-9kc0bsblm.xn--p1ai/payments/success?invoiceId=invoice-1&paymentId=payment-1");
+    expect(url).toBe("https://example.com/payments/success?invoiceId=invoice-1&paymentId=payment-1");
   });
 
   it("rejects local origins in production when public app URL is missing", () => {
@@ -28,7 +28,7 @@ describe("Alfabank payment flow production hotfixes", () => {
 
   it("rejects explicitly configured local return URLs in production", () => {
     expect(() => buildPaymentReturnUrl("http://localhost:3000/payments/success", {
-      requestOrigin: "https://робокс48.рф",
+      requestOrigin: "https://example.com",
       invoiceId: "invoice-1",
       paymentId: "payment-1",
       nodeEnv: "production",

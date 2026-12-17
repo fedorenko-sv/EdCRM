@@ -32,7 +32,7 @@ describe("invoice payment links workflow", () => {
   });
 
   it("builds public pay URL and exposes CRM publish/regenerate actions", () => {
-    expect(buildPublicPayUrl("abc", "https://робокс48.рф")).toBe("https://xn--48-9kc0bsblm.xn--p1ai/pay/abc");
+    expect(buildPublicPayUrl("abc", "https://example.com")).toBe("https://example.com/pay/abc");
 
     const invoices = read("src/app/(crm)/crm/invoices/page.tsx");
     expect(invoices).toContain("/api/crm/invoice-payment-links");

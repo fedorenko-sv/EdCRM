@@ -1,5 +1,7 @@
 "use client";
 
+import { getBrandConfig } from "@/shared/config/brand";
+
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@robotics-crm/ui";
@@ -94,8 +96,8 @@ export default function ParentLoginPage() {
           {/* Logo / Title */}
           <div style={{ textAlign: "center", marginBottom: "32px" }}>
             <img 
-              src="/api/crm/media?path=branding/roboks-logo.svg" 
-              alt="Робокс" 
+              src={getBrandConfig().logo}
+              alt={getBrandConfig().name}
               style={{ width: "48px", height: "48px", objectFit: "contain", margin: "0 auto 16px auto" }}
               onError={(e) => {
                 e.currentTarget.style.display = "none";
@@ -107,7 +109,7 @@ export default function ParentLoginPage() {
               width: "48px",
               height: "48px",
               borderRadius: "12px",
-              background: "var(--roboks-gradient)",
+              background: "var(--edcrm-gradient)",
               display: "none",
               alignItems: "center",
               justifyContent: "center",
@@ -126,7 +128,7 @@ export default function ParentLoginPage() {
               marginBottom: "8px",
               fontWeight: 800
             }}>
-              Робокс Родителям
+              EdCRM Родителям
             </h1>
             <p style={{
               fontSize: "var(--font-small)",

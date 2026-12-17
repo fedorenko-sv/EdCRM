@@ -15,8 +15,8 @@ export const defaultHeaderLinks: PublicNavLink[] = [
 ];
 
 export const defaultFooterLinks: PublicNavLink[] = [
-  { id: "robotics", title: "Робототехника", href: "/robototekhnika-dlya-detey-lipetsk", enabled: true, sortOrder: 10 },
-  { id: "programming", title: "Программирование", href: "/programmirovanie-dlya-detey-lipetsk", enabled: true, sortOrder: 20 },
+  { id: "robotics", title: "Робототехника", href: "/robototekhnika-dlya-detey", enabled: true, sortOrder: 10 },
+  { id: "programming", title: "Программирование", href: "/programmirovanie-dlya-detey", enabled: true, sortOrder: 20 },
   { id: "schedule", title: "Расписание", href: "/raspisanie", enabled: true, sortOrder: 30 },
   { id: "prices", title: "Стоимость", href: "/stoimost", enabled: true, sortOrder: 40 },
   { id: "teachers", title: "Преподаватели", href: "/#teachers", enabled: true, sortOrder: 50 },

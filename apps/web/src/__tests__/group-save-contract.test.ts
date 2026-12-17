@@ -8,13 +8,13 @@ const read = (relative: string) => fs.readFileSync(path.resolve(process.cwd(), r
 describe("canonical group save contract", () => {
   it("preserves every operational group field and nullable date bounds", () => {
     expect(buildGroupSaveOperation({
-      groupId: "fc65dfe3-934f-423f-a8f9-07319c37a0a1",
+      groupId: "10000000-0000-4000-8000-000000000006",
       group: {
         title: "1 группа (соревновательная)",
         courseId: "3d0d97b0-cbe6-444a-a006-2c5e533ebbbd",
         branchId: null,
         roomId: null,
-        teacherId: "a2222222-e222-3333-4444-555555555555",
+        teacherId: "10000000-e222-3333-4444-555555555555",
         status: "active",
         capacity: 8,
         startsOn: null,
@@ -28,8 +28,8 @@ describe("canonical group save contract", () => {
       rebuildFuture: true,
     })).toMatchObject({
       action: "save_group",
-      groupId: "fc65dfe3-934f-423f-a8f9-07319c37a0a1",
-      group: { startsOn: null, endsOn: null, teacherId: "a2222222-e222-3333-4444-555555555555" },
+      groupId: "10000000-0000-4000-8000-000000000006",
+      group: { startsOn: null, endsOn: null, teacherId: "10000000-e222-3333-4444-555555555555" },
       rebuildFuture: true,
     });
   });

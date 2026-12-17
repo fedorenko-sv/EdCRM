@@ -13,8 +13,8 @@ export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 export const metadata = buildPublicMetadata({
-  title: "Контакты | Робокс Липецк",
-  description: "Контактная информация, адреса проведения занятий и юридические реквизиты школы Робокс в Липецке.",
+  title: "Контакты | EdCRM",
+  description: "Контактная информация, адреса проведения занятий и юридические реквизиты школы EdCRM в учебном центре.",
   path: "/contacts",
 });
 

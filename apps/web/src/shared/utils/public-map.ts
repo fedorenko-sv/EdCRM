@@ -25,17 +25,6 @@ export type BranchMapMarker = BranchCoordinates & {
   y: number;
 };
 
-const knownBranchCoordinates = [
-  {
-    pattern: /осканова[,\s]+3|осканова.*д\.?\s*3/i,
-    coordinates: { lat: 52.596328, lng: 39.4900857 },
-  },
-  {
-    pattern: /славянова[,\s]+1|славянова.*д\.?\s*1/i,
-    coordinates: { lat: 52.6064322, lng: 39.5048586 },
-  },
-];
-
 function numericCoordinate(value: unknown) {
   const parsed = Number(value);
   return Number.isFinite(parsed) ? parsed : null;
@@ -79,9 +68,7 @@ export function branchCoordinates(branch: BranchForMap): BranchCoordinates | nul
   const mapUrlCoordinates = coordinatesFromMapUrl(branch.map_url);
   if (mapUrlCoordinates) return mapUrlCoordinates;
 
-  const address = String(branch.address || "");
-  const known = knownBranchCoordinates.find((item) => item.pattern.test(address));
-  return known?.coordinates || null;
+  return null;
 }
 
 export function publicMapBranches(branches: BranchForMap[]) {

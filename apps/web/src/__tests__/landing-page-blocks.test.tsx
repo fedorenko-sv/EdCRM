@@ -1,5 +1,5 @@
 import React from "react";
-import { describe, it, expect, vi } from "vitest";
+import { beforeEach, afterEach, describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import LandingPageClient from "../app/(public)/LandingPageClient";
 
@@ -21,7 +21,7 @@ describe("LandingPageClient dynamic data rendering and fallbacks", () => {
   it("renders parent/student portal preview block with values", () => {
     render(<LandingPageClient />);
     expect(screen.getByText("Родители видят прогресс ребенка в личном кабинете")).toBeInTheDocument();
-    expect(screen.getByText("Ученик Робокс")).toBeInTheDocument();
+    expect(screen.getByText("Ученик EdCRM")).toBeInTheDocument();
     expect(screen.queryByText("Миша Иванов")).not.toBeInTheDocument();
   });
 
@@ -114,8 +114,8 @@ describe("LandingPageClient dynamic data rendering and fallbacks", () => {
     const { container } = render(
       <LandingPageClient
         initialBranches={[
-          { address: "Липецк, ул. Осканова, 3", work_hours: "10:00-20:00", is_active: true, show_on_site: true },
-          { address: "Липецк, ул. Славянова, 1", work_hours: "10:00-20:00", is_active: true, show_on_site: true },
+          { address: "Учебный центр, ул. Учебная, 3", lat: 52.596328, lng: 39.4900857, work_hours: "10:00-20:00", is_active: true, show_on_site: true },
+          { address: "Учебный центр, ул. Примерная, 1", lat: 52.6064322, lng: 39.5048586, work_hours: "10:00-20:00", is_active: true, show_on_site: true },
         ]}
         initialBlocks={[
           {
@@ -134,12 +134,12 @@ describe("LandingPageClient dynamic data rendering and fallbacks", () => {
     expect(contactsSection).not.toBeNull();
     const markers = contactsSection!.querySelectorAll(".branch-map-marker");
     expect(markers).toHaveLength(2);
-    expect(contactsSection!.querySelector('iframe[title="Карта филиалов Робокс"]')).toBeNull();
+    expect(contactsSection!.querySelector('iframe[title="Карта филиалов EdCRM"]')).toBeNull();
 
     const mapLinks = screen.getAllByRole("link", { name: "Открыть на картах" });
     expect(mapLinks).toHaveLength(2);
-    expect(new URL(mapLinks[0].getAttribute("href") || "").searchParams.get("text")).toBe("Липецк, ул. Осканова, 3");
-    expect(new URL(mapLinks[1].getAttribute("href") || "").searchParams.get("text")).toBe("Липецк, ул. Славянова, 1");
+    expect(new URL(mapLinks[0].getAttribute("href") || "").searchParams.get("text")).toBe("Учебный центр, ул. Учебная, 3");
+    expect(new URL(mapLinks[1].getAttribute("href") || "").searchParams.get("text")).toBe("Учебный центр, ул. Примерная, 1");
 
     const styles = Array.from(contactsSection!.querySelectorAll<HTMLElement>("[style]"))
       .map((element) => element.getAttribute("style") || "")
@@ -155,8 +155,8 @@ describe("LandingPageClient dynamic data rendering and fallbacks", () => {
     const { container } = render(<LandingPageClient initialBranches={[]} />);
     expect(container.querySelectorAll("#contacts .branch-map-marker")).toHaveLength(0);
     expect(screen.getByText("Адреса филиалов появятся на карте после заполнения в CRM")).toBeInTheDocument();
-    expect(screen.queryByText("Липецк, ул. Осканова, 3")).not.toBeInTheDocument();
-    expect(screen.queryByText("Липецк, ул. Славянова, 1")).not.toBeInTheDocument();
+    expect(screen.queryByText("Учебный центр, ул. Учебная, 3")).not.toBeInTheDocument();
+    expect(screen.queryByText("Учебный центр, ул. Примерная, 1")).not.toBeInTheDocument();
   });
 
   it("does not render testimonials, student projects, or lesson steps without enabled CRM blocks", () => {
@@ -249,3 +249,6 @@ describe("LandingPageClient dynamic data rendering and fallbacks", () => {
     expect(screen.queryByText("Робот для соревнований «Сумо»")).not.toBeInTheDocument();
   });
 });
+
+beforeEach(() => vi.stubEnv("MEDIA_DRIVER", "local"));
+afterEach(() => vi.unstubAllEnvs());

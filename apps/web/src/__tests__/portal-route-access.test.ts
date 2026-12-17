@@ -16,7 +16,7 @@ describe("teacher portal middleware routing contract", () => {
   });
 
   it.each(["owner", "admin"])("allows %s preview routing", (role) => {
-    expect(teacherPath(role, "a2222222-e222-3333-4444-555555555555")).toEqual({ allow: true });
+    expect(teacherPath(role, "10000000-e222-3333-4444-555555555555")).toEqual({ allow: true });
   });
 
   it("redirects owner without preview to CRM", () => {
@@ -25,14 +25,14 @@ describe("teacher portal middleware routing contract", () => {
 
   it("allows a teacher only their normal cabinet route", () => {
     expect(teacherPath("teacher")).toEqual({ allow: true });
-    expect(teacherPath("teacher", "a2222222-e222-3333-4444-555555555555")).toEqual({
+    expect(teacherPath("teacher", "10000000-e222-3333-4444-555555555555")).toEqual({
       allow: false,
       redirectTo: "/teacher",
     });
   });
 
   it("does not grant managers preview access", () => {
-    expect(teacherPath("manager", "a2222222-e222-3333-4444-555555555555")).toEqual({
+    expect(teacherPath("manager", "10000000-e222-3333-4444-555555555555")).toEqual({
       allow: false,
       redirectTo: "/crm",
     });

@@ -7,32 +7,32 @@ import {
 } from "../shared/utils/public-map";
 
 describe("public map helpers", () => {
-  it("resolves separate markers and map links for the real Lipetsk branches", () => {
+  it("resolves separate markers and map links for the configured synthetic branches", () => {
     const markers = resolveBranchMapMarkers([
-      { name: "Осканова", address: "Липецк, ул. Осканова, 3" },
-      { name: "Славянова", address: "Липецк, ул. Славянова, 1" },
+      { name: "Учебная", address: "Учебный центр, ул. Учебная, 3", lat: 52.596328, lng: 39.4900857 },
+      { name: "Примерная", address: "Учебный центр, ул. Примерная, 1", lat: 52.6064322, lng: 39.5048586 },
       { name: "Без адреса", address: "" },
     ]);
 
     expect(markers).toHaveLength(2);
     expect(markers[0]).toMatchObject({
-      address: "Липецк, ул. Осканова, 3",
+      address: "Учебный центр, ул. Учебная, 3",
       lat: 52.596328,
       lng: 39.4900857,
     });
     expect(markers[1]).toMatchObject({
-      address: "Липецк, ул. Славянова, 1",
+      address: "Учебный центр, ул. Примерная, 1",
       lat: 52.6064322,
       lng: 39.5048586,
     });
-    expect(new URL(markers[0].openUrl).searchParams.get("text")).toBe("Липецк, ул. Осканова, 3");
-    expect(new URL(markers[1].openUrl).searchParams.get("text")).toBe("Липецк, ул. Славянова, 1");
+    expect(new URL(markers[0].openUrl).searchParams.get("text")).toBe("Учебный центр, ул. Учебная, 3");
+    expect(new URL(markers[1].openUrl).searchParams.get("text")).toBe("Учебный центр, ул. Примерная, 1");
   });
 
   it("builds a static map background without duplicate non-clickable point overlays", () => {
     const markers = resolveBranchMapMarkers([
-      { name: "Осканова", address: "Липецк, ул. Осканова, 3" },
-      { name: "Славянова", address: "Липецк, ул. Славянова, 1" },
+      { name: "Учебная", address: "Учебный центр, ул. Учебная, 3", lat: 52.596328, lng: 39.4900857 },
+      { name: "Примерная", address: "Учебный центр, ул. Примерная, 1", lat: 52.6064322, lng: 39.5048586 },
     ]);
 
     const url = buildYandexStaticMapUrl(markers, { width: 650, height: 300 });
@@ -47,14 +47,14 @@ describe("public map helpers", () => {
     const markers = resolveBranchMapMarkers([
       {
         name: "Новый филиал",
-        address: "Липецк, новый адрес",
-        map_url: "https://yandex.ru/maps/9/lipetsk/?ll=39.600000%2C52.610000&z=16",
+        address: "Учебный центр, новый адрес",
+        map_url: "https://yandex.ru/maps/?ll=39.600000%2C52.610000&z=16",
       },
     ]);
 
     expect(markers).toHaveLength(1);
     expect(markers[0]).toMatchObject({
-      address: "Липецк, новый адрес",
+      address: "Учебный центр, новый адрес",
       lat: 52.61,
       lng: 39.6,
     });
@@ -62,21 +62,21 @@ describe("public map helpers", () => {
 
   it("uses the same visible active branches as public address text", () => {
     const branches = publicMapBranches([
-      { name: "Старый формат", address: "Липецк, ул. Осканова, 3", is_active: true, show_on_site: null },
-      { name: "Скрытый", address: "Липецк, скрытый адрес", is_active: true, show_on_site: false },
-      { name: "Архивный", address: "Липецк, архивный адрес", is_active: false, show_on_site: true },
+      { name: "Старый формат", address: "Учебный центр, ул. Учебная, 3", is_active: true, show_on_site: null },
+      { name: "Скрытый", address: "Учебный центр, скрытый адрес", is_active: true, show_on_site: false },
+      { name: "Архивный", address: "Учебный центр, архивный адрес", is_active: false, show_on_site: true },
     ]);
 
-    expect(branches.map((branch) => branch.address)).toEqual(["Липецк, ул. Осканова, 3"]);
+    expect(branches.map((branch) => branch.address)).toEqual(["Учебный центр, ул. Учебная, 3"]);
   });
 
   it("falls back to the organization address when footer branches are unavailable", () => {
     const branches = publicFooterMapBranches(
-      [{ name: "Скрытый", address: "Липецк, скрытый адрес", is_active: true, show_on_site: false }],
-      "398057, Липецк, ул. Артемова, 5а",
-      "Робокс"
+      [{ name: "Скрытый", address: "Учебный центр, скрытый адрес", is_active: true, show_on_site: false }],
+      "000000, Учебный центр, ул. Демонстрационная, 5а",
+      "EdCRM"
     );
 
-    expect(branches).toEqual([{ name: "Робокс", address: "398057, Липецк, ул. Артемова, 5а" }]);
+    expect(branches).toEqual([{ name: "EdCRM", address: "000000, Учебный центр, ул. Демонстрационная, 5а" }]);
   });
 });

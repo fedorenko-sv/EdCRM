@@ -11,7 +11,7 @@ describe("staff settings contracts", () => {
     expect(staffPayloadSchema.safeParse({
       userId: seededTeacherId,
       email: "fedorenko3d@yandex.ru",
-      fullName: "Федоренко Сергей",
+      fullName: "Демонстрационный Сергей",
       phone: "+79508052951",
       role: "teacher",
       sortOrder: 1,

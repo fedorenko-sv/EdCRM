@@ -1,5 +1,7 @@
 "use client";
 
+import { getBrandConfig } from "@/shared/config/brand";
+
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@robotics-crm/ui";
@@ -150,8 +152,8 @@ export default function LoginPage() {
           {/* Logo / Title */}
           <div style={{ textAlign: "center", marginBottom: "32px" }}>
             <img 
-              src="/api/crm/media?path=branding/roboks-logo.svg" 
-              alt="Робокс" 
+              src={getBrandConfig().logo}
+              alt={getBrandConfig().name}
               style={{ width: "48px", height: "48px", objectFit: "contain", margin: "0 auto 16px auto" }}
               onError={(e) => {
                 e.currentTarget.style.display = "none";
@@ -163,7 +165,7 @@ export default function LoginPage() {
               width: "48px",
               height: "48px",
               borderRadius: "12px",
-              background: "var(--roboks-gradient)",
+              background: "var(--edcrm-gradient)",
               display: "none",
               alignItems: "center",
               justifyContent: "center",
@@ -182,13 +184,13 @@ export default function LoginPage() {
               marginBottom: "8px",
               fontWeight: 800
             }}>
-              Робокс CRM
+              {getBrandConfig().name} CRM
             </h1>
             <p style={{
               fontSize: "var(--font-small)",
               color: "var(--color-text-muted)"
             }}>
-              Панель управления Робокс CRM Липецк
+              Панель управления {getBrandConfig().name}
             </p>
           </div>
 
@@ -206,7 +208,7 @@ export default function LoginPage() {
                   type="email" 
                   className="form-input" 
                   style={{ paddingLeft: "44px" }}
-                  placeholder="name@robotics-lipetsk.ru" 
+                  placeholder="name@example.com"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}

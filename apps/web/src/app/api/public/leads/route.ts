@@ -6,7 +6,7 @@ import type { Database } from "@/shared/db/types";
 import { isDemoMode } from "@/shared/utils/demo";
 import { checkRateLimit, rateLimitResponse, requestFingerprint } from "@/lib/security/rate-limit";
 
-const DEFAULT_ORG_SLUG = process.env.DEFAULT_ORG_SLUG || "robotics-lipetsk";
+const DEFAULT_ORG_SLUG = process.env.DEFAULT_ORG_SLUG || "education-center";
 
 export async function POST(request: Request) {
   const requestId = crypto.randomUUID();

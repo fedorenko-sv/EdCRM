@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import React from "react";
 import { render } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, afterEach, describe, expect, it, vi } from "vitest";
 import LandingPageClient from "../app/(public)/LandingPageClient";
 import { createSiteMediaDrafts } from "../features/site-editor/media/site-media-slots";
 
@@ -78,3 +78,6 @@ describe("contacts media isolation", () => {
     expect(styles).toContain("contacts/classroom.webp");
   });
 });
+
+beforeEach(() => vi.stubEnv("MEDIA_DRIVER", "local"));
+afterEach(() => vi.unstubAllEnvs());

@@ -256,7 +256,7 @@ export default function PaymentsSettingsClient() {
               <Field label="Success URL / path" hint="Если указан относительный path, в production абсолютный URL строится от NEXT_PUBLIC_APP_URL или APP_URL.">
                 <input className="payment-input" value={settings.success_path} onChange={(event) => setSettings({ ...settings, success_path: event.target.value })} />
               </Field>
-              <Field label="Fail URL / path" hint="Например: https://робокс48.рф/payments/fail или /payments/fail при заданном NEXT_PUBLIC_APP_URL.">
+              <Field label="Fail URL / path" hint="Например: https://example.com/payments/fail или /payments/fail при заданном NEXT_PUBLIC_APP_URL.">
                 <input className="payment-input" value={settings.fail_path} onChange={(event) => setSettings({ ...settings, fail_path: event.target.value })} />
               </Field>
               <Field label="Callback URL / path" hint="Callback не обязателен для MVP: success/fail страницы сами проверяют статус. Dynamic callback требует разрешения в Альфа-Банке.">

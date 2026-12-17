@@ -17,11 +17,11 @@ import {
 } from "@/features/scheduling/group-editor";
 
 const read = (relative: string) => fs.readFileSync(path.resolve(process.cwd(), relative), "utf8");
-const legacyTeacherId = "a2222222-e222-3333-4444-555555555555";
+const legacyTeacherId = "10000000-e222-3333-4444-555555555555";
 
 const saveGroupPayload = (teacherId: string) => ({
   action: "save_group",
-  groupId: "fc65dfe3-934f-423f-a8f9-07319c37a0a1",
+  groupId: "10000000-0000-4000-8000-000000000006",
   group: {
     title: "1 группа (соревновательная)",
     courseId: "3d0d97b0-cbe6-444a-a006-2c5e533ebbbd",

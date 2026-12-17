@@ -1,5 +1,7 @@
 "use client";
 
+import { getBrandConfig } from "@/shared/config/brand";
+
 import React, { useState, useEffect } from "react";
 import { createSupabaseBrowserClient } from "@/shared/db/supabase/browser";
 import { RoboAssistant } from "@/shared/ui/robo-assistant";
@@ -298,8 +300,8 @@ export default function StudentPortal() {
       }}>
         <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
           <img 
-            src="/api/crm/media?path=branding/roboks-logo.svg" 
-            alt="Робокс" 
+            src={getBrandConfig().logo}
+            alt={getBrandConfig().name}
             style={{ width: "32px", height: "32px", objectFit: "contain" }}
             onError={(e) => {
               e.currentTarget.style.display = "none";
@@ -311,7 +313,7 @@ export default function StudentPortal() {
             width: "32px",
             height: "32px",
             borderRadius: "8px",
-            background: "var(--roboks-gradient)",
+            background: "var(--edcrm-gradient)",
             display: "none",
             alignItems: "center",
             justifyContent: "center",
@@ -322,7 +324,7 @@ export default function StudentPortal() {
             Р
           </div>
           <span style={{ fontWeight: 900, fontSize: "1.2rem", fontFamily: "var(--font-geologica)", color: "var(--color-text)" }}>
-            Робокс <span style={{ fontWeight: 500, color: "var(--color-text-muted)", fontSize: "0.95rem" }}>Кабинет Ученика</span>
+            EdCRM <span style={{ fontWeight: 500, color: "var(--color-text-muted)", fontSize: "0.95rem" }}>Кабинет Ученика</span>
           </span>
         </div>
 

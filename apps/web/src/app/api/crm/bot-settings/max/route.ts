@@ -1,3 +1,4 @@
+import { publicSiteUrl } from "@/shared/config/public-site";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { createSupabaseAdminClient } from "@/shared/db/supabase/admin";
@@ -5,7 +6,7 @@ import { newWebhookSecret, requireBotStaff } from "@/lib/bots/max/utils";
 import { normalizeMaxEvents } from "@/lib/bots/max/events";
 import { writeSecurityAudit } from "@/lib/security/audit";
 
-const DEFAULT_MAX_WEBHOOK_URL = "https://xn--48-9kc0bsblm.xn--p1ai/api/bots/max/webhook";
+const DEFAULT_MAX_WEBHOOK_URL = publicSiteUrl("/api/bots/max/webhook");
 
 const payloadSchema = z.object({
   isEnabled: z.boolean(),

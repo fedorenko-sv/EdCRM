@@ -68,11 +68,11 @@ export default function Header({
                 fontFamily: "var(--font-geologica)",
                 color: "var(--color-text)",
                 letterSpacing: "-0.03em",
-                background: "var(--roboks-gradient)",
+                background: "var(--edcrm-gradient)",
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent"
               }}>
-                {brandName || "Робокс"}
+                {brandName || "EdCRM"}
               </span>
             ) : null}
           </Link>
@@ -114,7 +114,7 @@ export default function Header({
                 fontSize: "13px", 
                 padding: "0 22px", 
                 borderRadius: "var(--radius-button)",
-                background: "var(--roboks-gradient)",
+                background: "var(--edcrm-gradient)",
                 border: "none",
                 fontWeight: 700
               }}>
@@ -203,7 +203,7 @@ export default function Header({
                 fontSize: "15px",
                 fontWeight: 800,
                 borderRadius: "12px",
-                background: "var(--roboks-gradient)",
+                background: "var(--edcrm-gradient)",
                 color: "white",
                 border: "none"
               }}>
