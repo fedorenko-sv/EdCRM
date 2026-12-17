@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { z } from "zod";
+import { statusSchema } from "./schema";
 import { createSupabaseAdminClient } from "@/shared/db/supabase/admin";
 import { createSupabaseServerClient } from "@/shared/db/supabase/server";
 import {
@@ -11,11 +11,6 @@ import {
 } from "@/lib/payments/alfabank/status-service";
 import { checkRateLimit, rateLimitResponse, requestFingerprint } from "@/lib/security/rate-limit";
 
-export const statusSchema = z.object({
-  paymentId: z.string().uuid().optional(),
-  invoiceId: z.string().uuid().optional(),
-  providerOrderId: z.string().optional(),
-}).strict();
 
 function jsonError(message: string, status = 400, code = "STATUS_CHECK_ERROR") {
   return NextResponse.json({ ok: false, error: message, code }, { status });

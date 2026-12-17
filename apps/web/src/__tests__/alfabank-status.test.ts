@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { mapAlfaStatusToCrmStatus } from "../lib/payments/alfabank/mapper";
-import { statusSchema } from "../app/api/payments/alfabank/status/route";
+import { statusSchema } from "../app/api/payments/alfabank/status/schema";
 
 describe("alfabank status mapper", () => {
   it("correctly maps alfabank order status integers to CRM payment status strings", () => {
