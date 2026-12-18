@@ -586,120 +586,45 @@ export default function LandingPageClient({
         </div>
       </section>
 
-      <section className="orbit-lab"><div className="container">
-          {/* Hero Right Visuals */}
-          <div style={{ position: "relative" }} className="hero-visual-card">
-            <div style={{
-              background: "var(--orbit-panel, white)",
-              borderRadius: "var(--radius-card-site)",
-              width: "100%",
-              boxShadow: "0 24px 60px rgba(37, 99, 235, 0.08)",
-              border: "1px solid var(--color-border)",
-              position: "relative",
-              overflow: "hidden",
-              height: "420px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              flexDirection: "column"
-            }}>
-              <div style={{
-                position: "absolute",
-                top: 0,
-                left: 0,
-                width: "100%",
-                height: "100%",
-                backgroundImage: `linear-gradient(to bottom, rgba(20, 25, 80, 0.88), rgba(6, 9, 45, 0.96)), url('${resolvedHeroImage}')`,
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-                opacity: 0.15,
-                zIndex: 0
-              }} />
-
-              <div style={{
-                position: "absolute",
-                top: 0,
-                left: 0,
-                width: "100%",
-                height: "100%",
-                backgroundImage: "radial-gradient(circle, rgba(37,99,235,0.06) 1px, transparent 1px)",
-                backgroundSize: "20px 20px",
-                zIndex: 1
-              }} />
-
-              <div style={{ zIndex: 10, position: "relative" }}>
-                <RoboAssistant context="hero" mood="idle" size="lg" interactiveAssembly />
-              </div>
-
-              <div className="site-hero-mentor-badge" style={{
-                position: "absolute",
-                bottom: "20px",
-                zIndex: 10,
-                fontSize: "11px",
-                color: "var(--color-primary-dark)",
-                background: "var(--color-primary-soft)",
-                padding: "4px 12px",
-                borderRadius: "20px",
-                fontWeight: 700,
-                textTransform: "uppercase",
-                letterSpacing: "0.08em"
-              }}>
-                Робо-наставник Роберт 🤖
-              </div>
+      <section id="robot-lab" className="orbit-lab" aria-labelledby="lab-heading">
+        <div className="container">
+          <div className="lab-deck" style={{ backgroundImage: `linear-gradient(110deg, #0b1340df, #110d39fa 62%), url('${resolvedHeroImage}')` }}>
+            <div className="lab-stage">
+              <div className="lab-platform" aria-hidden="true" />
+              <RoboAssistant context="hero" mood="idle" size="lg" compact interactiveAssembly />
+              <svg className="lab-diagram" viewBox="0 0 600 460" aria-hidden="true">
+                <g className="lab-head">
+                  <path d="M30 109H148L200 161H238" /><circle cx="238" cy="161" r="4" />
+                  <text x="30" y="98">Датчики</text>
+                  <path d="M570 109H446L407 148H370" /><circle cx="370" cy="148" r="4" />
+                  <text x="570" y="98" textAnchor="end">Процессор</text>
+                </g>
+                <g className="lab-drive">
+                  <path d="M30 326H144L211 272" /><circle cx="211" cy="272" r="4" />
+                  <text x="30" y="315">Приводы</text>
+                </g>
+                <g className="lab-power">
+                  <path d="M570 326H452L400 274H345" /><circle cx="345" cy="274" r="4" />
+                  <text x="570" y="315" textAnchor="end">Питание</text>
+                </g>
+              </svg>
             </div>
-
-            {/* Floating Info Cards */}
-            <div className="card-site floating-card-anim" style={{
-              position: "absolute",
-              bottom: "40px",
-              left: "-32px",
-              padding: "12px 18px",
-              background: "var(--orbit-panel, white)",
-              borderRadius: "14px",
-              display: "flex",
-              alignItems: "center",
-              gap: "10px",
-              boxShadow: "0 10px 25px rgba(37, 99, 235, 0.12)",
-              zIndex: 20
-            }}>
-              <div style={{
-                background: "var(--color-success-soft)",
-                color: "var(--color-success)",
-                width: "36px",
-                height: "36px",
-                borderRadius: "8px",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center"
-              }}>
-                <Smile size={18} />
+            <div className="lab-brief">
+              <span className="lab-kicker"><Cpu size={18} /> Космическая лаборатория</span>
+              <h2 id="lab-heading">Как устроен <em>Роберт?</em></h2>
+              <p>Датчики помогают роботу замечать препятствия, процессор выбирает команду, а приводы двигают руками.</p>
+              <div className="lab-tip">
+                <span className="lab-open">Нажми на Роберта, чтобы разобрать его на детали.</span>
+                <span className="lab-close">Теперь нажми ещё раз, чтобы собрать Роберта.</span>
               </div>
-              <div>
-                <div style={{ fontWeight: 800, fontSize: "12px", color: "var(--color-text)" }}>90 минут практики</div>
-                <div style={{ fontSize: "10px", color: "var(--color-text-muted)" }}>Робот готов на 1-м занятии</div>
-              </div>
-            </div>
-
-            <div className="card-site floating-card-anim" style={{
-              position: "absolute",
-              top: "32px",
-              right: "-20px",
-              padding: "10px 16px",
-              background: "var(--orbit-panel, white)",
-              borderRadius: "14px",
-              display: "flex",
-              alignItems: "center",
-              gap: "8px",
-              boxShadow: "0 10px 25px rgba(37, 99, 235, 0.12)",
-              zIndex: 20
-            }}>
-              <Cpu size={16} style={{ color: "var(--color-primary)" }} />
-              <div style={{ fontWeight: 800, fontSize: "12px", color: "var(--color-text)" }}>
-                {heroLocationLabel}
-              </div>
+              <a className="btn btn-primary-site" href="#lead-form" onClick={() => triggerGoal("cta_button_clicked")}>
+                {heroCtaText} <ArrowRight size={18} />
+              </a>
+              <small><Clock size={14} /> 90 минут практики · {primaryBranch?.address || (initialBranches?.length ?? 0) > 1 ? heroLocationLabel : "Первое занятие бесплатно"}</small>
             </div>
           </div>
-      </div></section>
+        </div>
+      </section>
       {/* 4. COURSES SECTION (BENTO GRID) */}
       <section id="courses" style={{ padding: "100px 0", background: "var(--color-bg)" }}>
         <div className="container">
