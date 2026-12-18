@@ -2,7 +2,7 @@
   display: flex;
   align-items: center;
   gap: 20px;
-  background: white;
+  background: var(--robot-surface, white);
   border: 1px solid var(--color-border);
   padding: 20px;
   border-radius: 20px;
@@ -336,6 +336,8 @@
   font-size: var(--font-small);
   color: var(--color-text);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.01);
+  min-width: 0;
+  overflow-wrap: anywhere;
   flex-grow: 1;
   transition: all 0.3s ease;
   min-height: 70px;
@@ -370,41 +372,6 @@
   font-weight: 500;
 }
 
-/* Interactive Demo Mood Switcher */
-.demoMoodBar {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  margin-top: 8px;
-  border-top: 1px dashed var(--color-border);
-  padding-top: 8px;
-}
-
-.demoMoodBtn {
-  font-size: 10px;
-  font-family: var(--font-inter), sans-serif;
-  font-weight: 600;
-  padding: 3px 8px;
-  border-radius: 20px;
-  border: 1px solid var(--color-border);
-  background: white;
-  color: var(--color-text-muted);
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.demoMoodBtn:hover {
-  background: var(--color-bg-site);
-  color: var(--color-text);
-  border-color: var(--color-primary-soft);
-}
-
-.demoMoodBtnActive {
-  background: var(--color-primary-soft);
-  color: var(--color-primary-dark);
-  border-color: var(--color-primary);
-}
-
 @media (max-width: 760px) {
   .roboContainer {
     flex-direction: column;
@@ -434,9 +401,7 @@
     display: none;
   }
 
-  .demoMoodBar {
-    flex-wrap: wrap;
-  }
+
 }
 
 /* Prefers-reduced-motion compatibility */
@@ -453,4 +418,27 @@
     animation: none !important;
     transform: none !important;
   }
+}
+
+:global(.site-landing) .roboContainer {
+  --color-bg-site: #192459;
+  --color-border: #5366ab;
+  --color-primary: #76eaff;
+  --color-text: #f5f8ff;
+  --robot-surface: radial-gradient(ellipse at 18% 48%, #31459d80, transparent 56%);
+  padding: 8px;
+  border: none;
+  gap: 12px;
+}
+:global(.site-landing) .roboSVG {
+  filter: drop-shadow(0 0 16px #59cbff52);
+}
+:global(.site-landing) .speechBubble {
+  padding: 15px 18px;
+  gap: 3px;
+  box-shadow: inset 0 1px 12px #9caaff12;
+}
+:global(.site-landing) .assemblyHint {
+  background: #ffda35;
+  color: #141641;
 }

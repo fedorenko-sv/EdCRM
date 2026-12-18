@@ -609,7 +609,7 @@ export default function LandingPageClient({
                 left: 0,
                 width: "100%",
                 height: "100%",
-                backgroundImage: `linear-gradient(to bottom, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.98)), url('${resolvedHeroImage}')`,
+                backgroundImage: `linear-gradient(to bottom, rgba(20, 25, 80, 0.88), rgba(6, 9, 45, 0.96)), url('${resolvedHeroImage}')`,
                 backgroundSize: "cover",
                 backgroundPosition: "center",
                 opacity: 0.15,
@@ -1055,7 +1055,7 @@ export default function LandingPageClient({
                 </div>
               </div>
 
-              <div style={{ background: "rgba(34, 197, 94, 0.05)", borderLeft: "3px solid rgb(34, 197, 94)", padding: "12px", borderRadius: "4px", fontSize: "12px", color: "rgb(21, 128, 61)", fontWeight: 600 }}>
+              <div style={{ background: "rgba(34, 197, 94, 0.05)", borderLeft: "3px solid rgb(34, 197, 94)", padding: "12px", borderRadius: "4px", fontSize: "12px", color: "#79efbf", fontWeight: 600 }}>
                 🔒 Доступ к материалам контролируется преподавателем
               </div>
             </div>

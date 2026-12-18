@@ -64,8 +64,6 @@
 .orbit-missions .card-site>div:first-child {display:none!important}
 .orbit-lab .container {max-width:700px}
 .site-landing :is(input,textarea,select,.form-input,.btn-secondary-site:not(.site-hero-actions *)) {color:#212648;background-color:white}
-.site-landing :is(form,#portal-preview,.hero-visual-card) {--color-text:#171c40;--color-text-muted:#495374;--color-primary:#5145b8;--color-bg:#eef1fe;--color-border:#dfe3f2;color:#171c40}
-.site-landing :is(form,#portal-preview,.hero-visual-card) div[style*="background: white"],.site-landing form.card-site {background-color:white!important}
 .orbit-login {background:linear-gradient(90deg,#030621 15%,#080b3599 42%,transparent),url(/images/flight.webp) right center/auto 100% no-repeat,#030621!important;position:relative}
 .orbit-login>div {position:relative;z-index:1;margin-right:42vw}
 .orbit-login>div>a {color:white!important}
@@ -118,11 +116,7 @@
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.site-landing *, .crm-shell * {animation:none!important;transition:none!important}}
 .site-landing {--orbit-panel:#131a47}
-.site-landing :is(#portal-preview,.hero-visual-card,#lead-form) {--orbit-panel:white}
 .site-hero-bullets {background:#0b0f39cc!important;border:1px solid #ffffff3b!important;padding:14px!important}
-.site-landing #lead-form {--color-text:#111b43;--color-text-muted:#445076;--color-border:#dfe3f2;color:#111b43}
-.site-landing #lead-form h2 {color:#121947}
-#portal-preview>.container>div:first-child p {color:#c6ceed!important}
 .site-landing [data-course-card-age] {color:#b4edff!important}
 .site-landing [data-course-card]:not([style*="background-image"]){background-image:linear-gradient(180deg,#0b0e32a6,#0b0e32 65%),url(/images/missions.webp);background-size:100% 100%,300% auto;background-position:0 0,left 40%}
 .site-landing [data-course-card]:nth-child(3n+2):not([style*="background-image"]){background-position:0 0,center 40%}
@@ -145,10 +139,41 @@ body:has(.site-landing) footer {background:#040522!important}
 }
 .orbit-header .logo-container:has(.logo-img[src*="favicon.svg"]) {width:44px!important;flex-basis:44px!important}
 #schedule select.form-input {background:#080e34!important;color:white!important;border-color:#485280!important}
-#lead-form .form-input {background:white!important;color:#161d41!important}
 .orbit-header .desktop-actions {font-size:14px}
 .site-landing .orbit-flight {background-size:contain}
 @media(max-width:760px){
   .site-landing .site-hero-grid .site-hero-bullets[style] {grid-template-columns:repeat(2,minmax(0,1fr))!important}
   .site-landing .site-hero-bullets>div {min-height:0!important}
 }
+/* The public preview and signup use the same cockpit surfaces. */
+.site-landing :is(#portal-preview, #lead-form, .orbit-lab) {
+  --orbit-panel: radial-gradient(ellipse at top left, #242b6b, transparent 65%), #101640;
+  --color-bg: #0a1034;
+  --color-border: #394781;
+  --color-primary-dark: #ffe05c;
+  --color-warning-dark: #ffcf65;
+  --color-success: #6beaaf;
+  --color-success-soft: #1a514f;
+}
+#portal-preview > .container > div:last-child {
+  gap: 24px !important;
+  align-items: stretch !important;
+}
+#portal-preview > .container > div:last-child > div,
+#lead-form > .container > div {
+  padding: clamp(18px, 3vw, 36px) !important;
+  min-width: 0;
+  box-shadow: inset 0 1px 0 #ffffff17, 0 14px 36px #01042455 !important;
+}
+#lead-form .form-input {
+  background: #080e32 !important;
+  border-color: #4b5892 !important;
+  color: white !important;
+  color-scheme: dark;
+}
+#lead-form .form-input::placeholder { color: #a4afd7 }
+#lead-form .form-input:focus { outline: 2px solid var(--ice); outline-offset: 2px }
+#lead-form .form-label { color: #eef0ff }
+.orbit-lab .hero-visual-card > div:first-child > div:has(button) {max-width: 96%}
+#lead-form #consent {flex: 0 0 18px; width: 18px; height: 18px; accent-color: #73ddff}
+#lead-form label[for="consent"] {cursor: pointer; font-size: 12px !important}

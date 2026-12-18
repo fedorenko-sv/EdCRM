@@ -13,7 +13,7 @@ export function RoboAssistant({
   size = "md",
   interactiveAssembly = false
 }: RoboAssistantProps) {
-  // Sync prop mood with local state for testing/interactive selector
+  // Keep reactions in sync with form and assembly events
   const [currentMood, setCurrentMood] = useState<RoboMood>(mood);
   const [isAssembled, setIsAssembled] = useState(true);
 
@@ -295,27 +295,6 @@ export function RoboAssistant({
             {currentMood === "success" ? "Успех! 🎉" : currentMood === "warning" ? "Подсказка ⚠️" : "Робо-помощник"}
           </span>
           <span className={styles.speechText}>{speechText}</span>
-
-          {/* Interactive Demo Mood Selector (Only shown in Development mode) */}
-          {process.env.NODE_ENV === "development" && (
-            <div className={styles.demoMoodBar}>
-              <span style={{ fontSize: "9px", color: "var(--color-text-muted)", marginRight: "4px" }}>
-                тест:
-              </span>
-              {(["idle", "thinking", "happy", "success", "warning", "sleepy"] as const).map((m) => (
-                <button
-                  key={m}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    setCurrentMood(m);
-                  }}
-                  className={`${styles.demoMoodBtn} ${currentMood === m ? styles.demoMoodBtnActive : ""}`}
-                >
-                  {m}
-                </button>
-              ))}
-            </div>
-          )}
         </div>
       )}
     </div>
