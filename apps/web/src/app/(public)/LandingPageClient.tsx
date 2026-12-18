@@ -199,10 +199,10 @@ export default function LandingPageClient({
 
   // Block Mappings & Fallbacks
   const heroBlock = getBlock('home.hero');
-  const heroTitle = heroBlock?.title || "Бесплатное пробное занятие 90 минут: ребенок соберет и запрограммирует первого робота";
-  const heroSubtitle = heroBlock?.subtitle || "Курсы робототехники и программирования для детей 6–14 лет в учебном центре. Практика на реальном оборудовании в мини-группах.";
+  const heroTitle = heroBlock?.title || "Собери своего";
+  const heroSubtitle = heroBlock?.subtitle || "Робототехника и программирование для детей 6–14 лет. На бесплатном пробном занятии ребёнок соберёт и запрограммирует робота за 90 минут.";
   const heroBullets = heroBlock?.content?.bullets || ["Без предоплаты", "Оборудование включено", "Мини-группы до 8 детей", "Подберем группу по возрасту"];
-  const heroBadge = heroBlock?.content?.badge || "Школа робототехники в учебном центре";
+  const heroBadge = heroBlock?.content?.badge || "Школа робототехники";
   const heroCtaText = heroBlock?.content?.ctaText || "Записаться на пробный урок";
   const heroSecondaryCtaText = heroBlock?.content?.secondaryCtaText || "Посмотреть проекты";
 
@@ -440,7 +440,7 @@ export default function LandingPageClient({
               fontWeight: 900,
               letterSpacing: "-0.03em"
             }}>
-              {heroTitle}
+              {heroBlock?.title ? <>{heroTitle}</> : <>{heroTitle} <em>первого робота</em></>}
             </h1>
 
             <p style={{
@@ -506,10 +506,91 @@ export default function LandingPageClient({
             </div>
           </div>
 
+          <div className="orbit-flight" aria-hidden="true" />
+        </div>
+      </section>
+
+      {/* 2. NUMBERS SECTION */}
+      <section className="orbit-facts" style={{ padding: "64px 0", background: "var(--color-bg)", borderBottom: "1px solid var(--color-border)" }}>
+        <div className="container" style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(4, 1fr)",
+          gap: "32px"
+        }}>
+          <div style={{ textAlign: "center" }}>
+            <h3 style={{ fontSize: "2.5rem", color: "var(--color-primary)", marginBottom: "4px" }}>6–14 лет</h3>
+            <p style={{ fontSize: "var(--font-small)", color: "var(--color-text-muted)", fontWeight: 600 }}>Кружок робототехники в учебном центре</p>
+          </div>
+          <div style={{ textAlign: "center" }}>
+            <h3 style={{ fontSize: "2.5rem", color: "var(--color-primary)", marginBottom: "4px" }}>до 8 детей</h3>
+            <p style={{ fontSize: "var(--font-small)", color: "var(--color-text-muted)", fontWeight: 600 }}>Внимание наставника каждому</p>
+          </div>
+          <div style={{ textAlign: "center" }}>
+            <h3 style={{ fontSize: "2.5rem", color: "var(--color-primary)", marginBottom: "4px" }}>90 минут</h3>
+            <p style={{ fontSize: "var(--font-small)", color: "var(--color-text-muted)", fontWeight: 600 }}>Длительность занятия</p>
+          </div>
+          <div style={{ textAlign: "center" }}>
+            <h3 style={{ fontSize: "2.5rem", color: "var(--color-primary)", marginBottom: "4px" }}>0 ₽</h3>
+            <p style={{ fontSize: "var(--font-small)", color: "var(--color-text-muted)", fontWeight: 600 }}>Первый пробный урок</p>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Что ребенок принесет домой после первого месяца */}
+      <section className="orbit-missions" style={{ padding: "100px 0", borderBottom: "1px solid var(--color-border)" }}>
+        <div className="container">
+          <div style={{ textAlign: "center", marginBottom: "64px" }}>
+            <h2 style={{ fontSize: "var(--font-h2)", fontFamily: "var(--font-geologica)", marginBottom: "16px" }}>
+              Что ребёнок получит после 1-го месяца занятий
+            </h2>
+            <p style={{ color: "var(--color-text-muted)", fontSize: "var(--font-body-lg)" }}>
+              Осязаемые результаты обучения, которыми ребенок будет гордиться
+            </p>
+          </div>
+
+          <div style={{
+            display: "grid",
+            gridTemplateColumns: "1fr 1fr 1fr",
+            gap: "24px"
+          }}>
+            <div className="card-site" style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+              <div style={{ background: "var(--color-primary-soft)", color: "var(--color-primary)", width: "48px", height: "48px", borderRadius: "12px", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <Cpu size={24} />
+              </div>
+              <h4 style={{ fontSize: "1.25rem", fontWeight: 700 }}>3–4 собранных механизма</h4>
+              <p style={{ fontSize: "var(--font-small)", color: "var(--color-text-muted)", lineHeight: 1.5 }}>
+                Проекты от простых передач до роботов-манипуляторов. Ребенок изучит основы конструирования.
+              </p>
+            </div>
+
+            <div className="card-site" style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+              <div style={{ background: "var(--color-accent-soft)", color: "var(--color-accent)", width: "48px", height: "48px", borderRadius: "12px", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <Code size={24} />
+              </div>
+              <h4 style={{ fontSize: "1.25rem", fontWeight: 700 }}>Свою первую 2D-игру</h4>
+              <p style={{ fontSize: "var(--font-small)", color: "var(--color-text-muted)", lineHeight: 1.5 }}>
+                Написанный на Scratch или Python игровой проект. Ребенок разберется, как мыслят программисты.
+              </p>
+            </div>
+
+            <div className="card-site" style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+              <div style={{ background: "var(--color-success-soft)", color: "var(--color-success)", width: "48px", height: "48px", borderRadius: "12px", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <Lightbulb size={24} />
+              </div>
+              <h4 style={{ fontSize: "1.25rem", fontWeight: 700 }}>Инженерную логику</h4>
+              <p style={{ fontSize: "var(--font-small)", color: "var(--color-text-muted)", lineHeight: 1.5 }}>
+                Понимание работы датчиков, моторов и шестеренок на практике, а не по скучным учебникам.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="orbit-lab"><div className="container">
           {/* Hero Right Visuals */}
           <div style={{ position: "relative" }} className="hero-visual-card">
             <div style={{
-              background: "white",
+              background: "var(--orbit-panel, white)",
               borderRadius: "var(--radius-card-site)",
               width: "100%",
               boxShadow: "0 24px 60px rgba(37, 99, 235, 0.08)",
@@ -573,7 +654,7 @@ export default function LandingPageClient({
               bottom: "40px",
               left: "-32px",
               padding: "12px 18px",
-              background: "white",
+              background: "var(--orbit-panel, white)",
               borderRadius: "14px",
               display: "flex",
               alignItems: "center",
@@ -604,7 +685,7 @@ export default function LandingPageClient({
               top: "32px",
               right: "-20px",
               padding: "10px 16px",
-              background: "white",
+              background: "var(--orbit-panel, white)",
               borderRadius: "14px",
               display: "flex",
               alignItems: "center",
@@ -618,85 +699,7 @@ export default function LandingPageClient({
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* 2. NUMBERS SECTION */}
-      <section style={{ padding: "64px 0", background: "var(--color-bg)", borderBottom: "1px solid var(--color-border)" }}>
-        <div className="container" style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(4, 1fr)",
-          gap: "32px"
-        }}>
-          <div style={{ textAlign: "center" }}>
-            <h3 style={{ fontSize: "2.5rem", color: "var(--color-primary)", marginBottom: "4px" }}>6–14 лет</h3>
-            <p style={{ fontSize: "var(--font-small)", color: "var(--color-text-muted)", fontWeight: 600 }}>Кружок робототехники в учебном центре</p>
-          </div>
-          <div style={{ textAlign: "center" }}>
-            <h3 style={{ fontSize: "2.5rem", color: "var(--color-primary)", marginBottom: "4px" }}>до 8 детей</h3>
-            <p style={{ fontSize: "var(--font-small)", color: "var(--color-text-muted)", fontWeight: 600 }}>Внимание наставника каждому</p>
-          </div>
-          <div style={{ textAlign: "center" }}>
-            <h3 style={{ fontSize: "2.5rem", color: "var(--color-primary)", marginBottom: "4px" }}>90 минут</h3>
-            <p style={{ fontSize: "var(--font-small)", color: "var(--color-text-muted)", fontWeight: 600 }}>Длительность занятия</p>
-          </div>
-          <div style={{ textAlign: "center" }}>
-            <h3 style={{ fontSize: "2.5rem", color: "var(--color-primary)", marginBottom: "4px" }}>0 ₽</h3>
-            <p style={{ fontSize: "var(--font-small)", color: "var(--color-text-muted)", fontWeight: 600 }}>Первый пробный урок</p>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Что ребенок принесет домой после первого месяца */}
-      <section style={{ padding: "100px 0", borderBottom: "1px solid var(--color-border)" }}>
-        <div className="container">
-          <div style={{ textAlign: "center", marginBottom: "64px" }}>
-            <h2 style={{ fontSize: "var(--font-h2)", fontFamily: "var(--font-geologica)", marginBottom: "16px" }}>
-              Что ребёнок получит после 1-го месяца занятий
-            </h2>
-            <p style={{ color: "var(--color-text-muted)", fontSize: "var(--font-body-lg)" }}>
-              Осязаемые результаты обучения, которыми ребенок будет гордиться
-            </p>
-          </div>
-
-          <div style={{
-            display: "grid",
-            gridTemplateColumns: "1fr 1fr 1fr",
-            gap: "24px"
-          }}>
-            <div className="card-site" style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-              <div style={{ background: "var(--color-primary-soft)", color: "var(--color-primary)", width: "48px", height: "48px", borderRadius: "12px", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <Cpu size={24} />
-              </div>
-              <h4 style={{ fontSize: "1.25rem", fontWeight: 700 }}>3–4 собранных механизма</h4>
-              <p style={{ fontSize: "var(--font-small)", color: "var(--color-text-muted)", lineHeight: 1.5 }}>
-                Проекты от простых передач до роботов-манипуляторов. Ребенок изучит основы конструирования.
-              </p>
-            </div>
-
-            <div className="card-site" style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-              <div style={{ background: "var(--color-accent-soft)", color: "var(--color-accent)", width: "48px", height: "48px", borderRadius: "12px", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <Code size={24} />
-              </div>
-              <h4 style={{ fontSize: "1.25rem", fontWeight: 700 }}>Свою первую 2D-игру</h4>
-              <p style={{ fontSize: "var(--font-small)", color: "var(--color-text-muted)", lineHeight: 1.5 }}>
-                Написанный на Scratch или Python игровой проект. Ребенок разберется, как мыслят программисты.
-              </p>
-            </div>
-
-            <div className="card-site" style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-              <div style={{ background: "var(--color-success-soft)", color: "var(--color-success)", width: "48px", height: "48px", borderRadius: "12px", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <Lightbulb size={24} />
-              </div>
-              <h4 style={{ fontSize: "1.25rem", fontWeight: 700 }}>Инженерную логику</h4>
-              <p style={{ fontSize: "var(--font-small)", color: "var(--color-text-muted)", lineHeight: 1.5 }}>
-                Понимание работы датчиков, моторов и шестеренок на практике, а не по скучным учебникам.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
+      </div></section>
       {/* 4. COURSES SECTION (BENTO GRID) */}
       <section id="courses" style={{ padding: "100px 0", background: "var(--color-bg)" }}>
         <div className="container">
@@ -715,7 +718,7 @@ export default function LandingPageClient({
             gap: "32px"
           }}>
             {coursesToRender.length === 0 ? (
-              <div style={{ gridColumn: "1 / -1", textAlign: "center", padding: "48px 0", color: "var(--color-text-muted)", background: "white", borderRadius: "16px", border: "1px dashed var(--color-border)" }}>
+              <div style={{ gridColumn: "1 / -1", textAlign: "center", padding: "48px 0", color: "var(--color-text-muted)", background: "var(--orbit-panel, white)", borderRadius: "16px", border: "1px dashed var(--color-border)" }}>
                 Направления обучения пока не заполнены в CRM.
               </div>
             ) : (
@@ -765,7 +768,7 @@ export default function LandingPageClient({
                     
                     {course.mission && (
                       <div style={{ 
-                        background: hasCardImage ? "rgba(255, 255, 255, 0.92)" : "var(--color-bg)",
+                        background: hasCardImage ? "rgba(8, 15, 51, 0.92)" : "var(--color-bg)",
                         padding: "12px", 
                         borderRadius: "8px", 
                         marginBottom: "16px",
@@ -874,7 +877,7 @@ export default function LandingPageClient({
       </section>
 
       {/* PORTAL PREVIEW SECTION */}
-      <section id="portal-preview" style={{ padding: "100px 0", background: "white", borderBottom: "1px solid var(--color-border)" }}>
+      <section id="portal-preview" style={{ padding: "100px 0", background: "var(--orbit-panel, white)", borderBottom: "1px solid var(--color-border)" }}>
         <div className="container">
           <div style={{ textAlign: "center", marginBottom: "64px" }}>
             <h2 style={{ fontSize: "var(--font-h2)", fontFamily: "var(--font-geologica)", marginBottom: "16px" }}>
@@ -893,7 +896,7 @@ export default function LandingPageClient({
           }}>
             {/* Parent Portal Preview Card */}
             <div style={{
-              background: "white",
+              background: "var(--orbit-panel, white)",
               border: "1px solid var(--color-border)",
               borderRadius: "var(--radius-card-site)",
               padding: "32px",
@@ -1015,7 +1018,7 @@ export default function LandingPageClient({
 
             {/* Student Portal Preview Card */}
             <div style={{
-              background: "white",
+              background: "var(--orbit-panel, white)",
               border: "1px solid var(--color-border)",
               borderRadius: "var(--radius-card-site)",
               padding: "32px",
@@ -1116,14 +1119,14 @@ export default function LandingPageClient({
             flexWrap: "wrap",
             gap: "16px",
             marginBottom: "32px",
-            background: "white",
+            background: "var(--orbit-panel, white)",
             padding: "20px 24px",
             borderRadius: "16px",
             border: "1px solid var(--color-border)"
           }}>
             <div style={{ flex: "1 1 200px" }}>
               <label style={{ fontSize: "11px", fontWeight: 800, textTransform: "uppercase", color: "var(--color-text-muted)", display: "block", marginBottom: "6px" }}>Возраст ребенка</label>
-              <select className="form-input" style={{ width: "100%", height: "44px", borderRadius: "10px", border: "1px solid var(--color-border)", background: "white", padding: "0 12px" }} value={filterAge} onChange={e => setFilterAge(e.target.value)}>
+              <select className="form-input" style={{ width: "100%", height: "44px", borderRadius: "10px", border: "1px solid var(--color-border)", background: "var(--orbit-panel, white)", padding: "0 12px" }} value={filterAge} onChange={e => setFilterAge(e.target.value)}>
                 <option value="all">Все возрасты</option>
                 <option value="preschool">Дошкольники (5–7 лет)</option>
                 <option value="junior">Младшая школа (8–10 лет)</option>
@@ -1132,14 +1135,14 @@ export default function LandingPageClient({
             </div>
             <div style={{ flex: "1 1 200px" }}>
               <label style={{ fontSize: "11px", fontWeight: 800, textTransform: "uppercase", color: "var(--color-text-muted)", display: "block", marginBottom: "6px" }}>Направление</label>
-              <select className="form-input" style={{ width: "100%", height: "44px", borderRadius: "10px", border: "1px solid var(--color-border)", background: "white", padding: "0 12px" }} value={filterCourse} onChange={e => setFilterCourse(e.target.value)}>
+              <select className="form-input" style={{ width: "100%", height: "44px", borderRadius: "10px", border: "1px solid var(--color-border)", background: "var(--orbit-panel, white)", padding: "0 12px" }} value={filterCourse} onChange={e => setFilterCourse(e.target.value)}>
                 <option value="all">Все направления</option>
                 {uniqueCourses.map((c: any) => <option key={c} value={c}>{c}</option>)}
               </select>
             </div>
             <div style={{ flex: "1 1 200px" }}>
               <label style={{ fontSize: "11px", fontWeight: 800, textTransform: "uppercase", color: "var(--color-text-muted)", display: "block", marginBottom: "6px" }}>Адрес / Филиал</label>
-              <select className="form-input" style={{ width: "100%", height: "44px", borderRadius: "10px", border: "1px solid var(--color-border)", background: "white", padding: "0 12px" }} value={filterBranch} onChange={e => setFilterBranch(e.target.value)}>
+              <select className="form-input" style={{ width: "100%", height: "44px", borderRadius: "10px", border: "1px solid var(--color-border)", background: "var(--orbit-panel, white)", padding: "0 12px" }} value={filterBranch} onChange={e => setFilterBranch(e.target.value)}>
                 <option value="all">Все филиалы</option>
                 {uniqueBranches.map((b: any) => <option key={b} value={b}>{b}</option>)}
               </select>
@@ -1149,7 +1152,7 @@ export default function LandingPageClient({
           {/* Schedule list container */}
           <div style={{ display: "grid", gap: "16px" }}>
             {scheduleToRender.length === 0 ? (
-              <div style={{ textAlign: "center", padding: "48px", color: "var(--color-text-muted)", background: "white", borderRadius: "var(--radius-card-site)", border: "1px solid var(--color-border)" }}>
+              <div style={{ textAlign: "center", padding: "48px", color: "var(--color-text-muted)", background: "var(--orbit-panel, white)", borderRadius: "var(--radius-card-site)", border: "1px solid var(--color-border)" }}>
                 Нет подходящих групп. Попробуйте сбросить фильтры или оставьте заявку, мы подберем группу индивидуально!
               </div>
             ) : (
@@ -1219,7 +1222,7 @@ export default function LandingPageClient({
 
               if (tariffsList.length === 0) {
                 return (
-                  <div style={{ gridColumn: "1 / -1", textAlign: "center", padding: "48px 0", color: "var(--color-text-muted)", background: "white", borderRadius: "16px", border: "1px dashed var(--color-border)" }}>
+                  <div style={{ gridColumn: "1 / -1", textAlign: "center", padding: "48px 0", color: "var(--color-text-muted)", background: "var(--orbit-panel, white)", borderRadius: "16px", border: "1px dashed var(--color-border)" }}>
                     Тарифы обучения пока не заполнены в CRM.
                   </div>
                 );
@@ -1310,7 +1313,7 @@ export default function LandingPageClient({
               gap: "32px"
             }}>
               {teachersListToRender.length === 0 ? (
-                <div style={{ gridColumn: "1 / -1", textAlign: "center", padding: "48px 0", color: "var(--color-text-muted)", background: "white", borderRadius: "16px", border: "1px dashed var(--color-border)" }}>
+                <div style={{ gridColumn: "1 / -1", textAlign: "center", padding: "48px 0", color: "var(--color-text-muted)", background: "var(--orbit-panel, white)", borderRadius: "16px", border: "1px dashed var(--color-border)" }}>
                   Преподаватели пока не заполнены в CRM.
                 </div>
               ) : (
@@ -1376,7 +1379,7 @@ export default function LandingPageClient({
           <div style={{ display: "grid", gap: "16px" }}>
             {faqItems.map((item, idx) => (
               <div key={idx} style={{
-                background: "white",
+                background: "var(--orbit-panel, white)",
                 border: "1px solid var(--color-border)",
                 borderRadius: "12px",
                 overflow: "hidden"
@@ -1427,7 +1430,7 @@ export default function LandingPageClient({
       <section id="lead-form" style={{ padding: "100px 0" }} ref={formRef}>
         <div className="container" style={{ maxWidth: "600px" }}>
           <div style={{
-            background: "white",
+            background: "var(--orbit-panel, white)",
             border: "1px solid var(--color-border)",
             borderRadius: "var(--radius-card-site)",
             padding: "48px",

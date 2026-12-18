@@ -148,7 +148,7 @@ export default function CrmLayout({
               const isActive = pathname === item.path;
               return (
                 <Link 
-                  key={item.path} 
+                  aria-current={isActive ? "page" : undefined} key={item.path}
                   href={item.path} 
                   style={{
                     display: "flex",

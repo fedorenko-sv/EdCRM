@@ -1,0 +1,154 @@
+/* Shared visual layer. Keep form controls on their original light surfaces. */
+.orbit-header,.site-landing,.orbit-login,.crm-shell {
+  --night:#06092d; --sun:#ffda35; --ice:#60e5ff;
+  --sky:radial-gradient(ellipse at 82% 30%,#26155c 0,transparent 56%),linear-gradient(140deg,#04051e,#0b1246);
+}
+.orbit-header,.site-landing,.crm-shell-sidebar {
+  --color-text:#fff; --color-text-muted:#c6ceed; --color-border:#ffffff24;
+  --color-primary:#69ddff; --color-primary-soft:#535ee238;
+  --color-accent:#ff7fbc; --color-accent-soft:#ec539327;
+}
+.orbit-header {
+  background:#040620f5!important; color:white; box-shadow:0 6px 40px #02031b55;
+}
+.orbit-header .nav-link {display:grid;justify-items:center;gap:5px;font-size:13px;color:#e3e7ff}
+.orbit-header .nav-link:hover,.orbit-login-link:hover {color:var(--sun)!important}
+.orbit-header .desktop-actions {gap:14px!important}
+.orbit-header .desktop-actions a:has(svg + span:empty){display:none!important}
+.orbit-header .logo-container {background:transparent!important}
+.orbit-header .container>a span {background:linear-gradient(120deg,white 25%,var(--sun))!important;background-clip:text!important}
+.orbit-header .btn-primary-site,.site-landing .btn-primary-site,.orbit-login button[type=submit] {
+  background:linear-gradient(110deg,#ffea55,#ffca21)!important;color:#161032!important;
+  border:0!important;border-radius:48px!important;box-shadow:0 6px 24px #ffc92821!important
+}
+.site-landing {background:var(--night);isolation:isolate;overflow:clip;--color-bg:#0d133c}
+.site-landing>section {scroll-margin-top:78px;background:transparent!important;padding-block:64px!important}
+.site-landing>section:nth-child(even){background:linear-gradient(120deg,#10144799,#19103c55)!important}
+.site-landing>.bg-grid-blueprint {
+  background:radial-gradient(ellipse at 65% 80%,#20328e66,transparent 60%),linear-gradient(#040620,#080b36)!important;
+  padding-block:clamp(42px,5vw,84px)!important;border:0!important;
+}
+.bg-grid-blueprint:after,.orbit-login:after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle,#fff 0.7px,transparent 1.4px) 0 0/109px 87px,
+  radial-gradient(circle,#97ddff 0.9px,transparent 1.6px) 28px 18px/151px 163px;
+  opacity:.36
+}
+.site-hero-grid {grid-template-columns:48% 52%!important;gap:0!important}
+.site-hero-grid>div:first-child {position:relative;z-index:2;gap:20px!important}
+.site-hero-grid h1 {font-size:clamp(38px,4.7vw,68px)!important;letter-spacing:-.052em!important;line-height:1.04!important;text-wrap:balance;text-shadow:0 5px 25px #050725}
+.site-hero-grid em {color:var(--sun);font-style:normal}
+.site-hero-grid p {color:#eef1ff!important;max-width:490px!important;text-shadow:0 1px 5px #050725}
+.site-hero-grid .badge {color:var(--ice)!important;background:none!important;letter-spacing:.13em;text-transform:uppercase;padding:0}
+.site-hero-actions .btn {padding:15px 20px!important;font-size:14px!important;border-radius:40px!important}
+.site-hero-actions .btn-secondary-site {background:#080b33b5!important;color:white!important;border:1px solid #939ed2!important}
+.site-hero-bullets {color:#d8dcf6!important;gap:10px 18px!important}
+.site-hero-bullets svg {color:var(--ice)!important}
+.orbit-flight {position:absolute;inset:-15% -11% -15% 36%;background:url(/images/flight.webp) 50% 50%/contain no-repeat;mask-image:radial-gradient(ellipse 66% 63%,black 55%,transparent 86%);pointer-events:none}
+.site-landing>.orbit-facts {padding:0 16px!important;background:none!important;border:none!important;position:relative}
+.orbit-facts>.container {border:1px solid #444a89;border-radius:36px;background:linear-gradient(115deg,#161947,#0a0c35 50%,#201451);padding:24px!important;box-shadow:0 10px 45px #01021955}
+.orbit-facts h3 {font-size:clamp(20px,2vw,30px)!important;color:var(--sun)!important}
+.orbit-facts p {font-size:13px!important}
+.site-landing h2 {text-wrap:balance;letter-spacing:-.035em;color:white}
+.site-landing .card-site:not([style*="background-image"]),.site-landing div[style*="background: white"] {
+  background-color:#121943!important;border-color:#404780!important;box-shadow:0 14px 36px #01032438!important
+}
+.site-landing .card-site {border:1px solid #414a84;transition:transform .35s,box-shadow .35s;border-radius:22px}
+.site-landing .card-site:hover {transform:translateY(-5px);border-color:#7edfff}
+.orbit-missions .card-site {overflow:hidden}
+.orbit-missions .card-site:before {
+  content:"";display:block;margin:-32px -32px 0;height:185px;background:url(/images/missions.webp) left center/300% auto no-repeat;mask-image:linear-gradient(black 74%,transparent)
+}
+.orbit-missions .card-site:nth-child(2):before {background-position:center}
+.orbit-missions .card-site:nth-child(3):before {background-position:right center}
+.orbit-missions .card-site>div:first-child {display:none!important}
+.orbit-lab .container {max-width:700px}
+.site-landing :is(input,textarea,select,.form-input,.btn-secondary-site:not(.site-hero-actions *)) {color:#212648;background-color:white}
+.site-landing :is(form,#portal-preview,.hero-visual-card) {--color-text:#171c40;--color-text-muted:#495374;--color-primary:#5145b8;--color-bg:#eef1fe;--color-border:#dfe3f2;color:#171c40}
+.site-landing :is(form,#portal-preview,.hero-visual-card) div[style*="background: white"],.site-landing form.card-site {background-color:white!important}
+.orbit-login {background:linear-gradient(90deg,#030621 15%,#080b3599 42%,transparent),url(/images/flight.webp) right center/auto 100% no-repeat,#030621!important;position:relative}
+.orbit-login>div {position:relative;z-index:1;margin-right:42vw}
+.orbit-login>div>a {color:white!important}
+.crm-shell {--color-bg:#f0f3fc;--color-primary:#5141c7;--color-text:#161b43;--color-border:#e1e5f4;--color-text-muted:#555f80;--radius-card-crm:19px}
+.crm-shell-sidebar {background:var(--sky)!important;overflow-y:auto;scrollbar-width:thin}
+.crm-shell-sidebar nav a {padding:10px 12px!important}
+.crm-shell-sidebar nav a:hover {background:#ffffff17!important;color:white!important}
+.crm-shell-sidebar nav a[aria-current] {background:var(--sun)!important;color:#151335!important;box-shadow:0 6px 20px #ffdc3421}
+.crm-shell-topbar {background:#ffffffeb!important;backdrop-filter:blur(16px)}
+.crm-shell .card-crm {box-shadow:0 6px 24px #14144609}
+.crm-shell tbody tr:hover {background:#f2f4ff!important}
+.crm-shell .btn-primary-crm {background:#4536af;color:#fff;box-shadow:0 5px 15px #4431bf21}
+.orbit-stats .card-crm {border-top:3px solid #664dff}
+.orbit-stats .card-crm:nth-child(2){border-color:#ff7399}
+.orbit-stats .card-crm:nth-child(3){border-color:#ffcb33}
+.orbit-stats .card-crm:nth-child(4){border-color:#29caba}
+.orbit-chart {background:var(--sky)!important;color:white;display:flex;align-items:center;gap:30px}
+.orbit-chart svg {width:125px;max-width:35%;fill:none;stroke-width:11}
+.orbit-chart text {fill:white;font:700 22px var(--font-geologica)}
+.orbit-chart p {margin-top:10px;font-size:14px;display:flex;align-items:center;gap:8px}
+.orbit-chart p:before {content:"";width:10px;height:10px;background:var(--ice);border-radius:50%}
+.orbit-chart p+p:before {background:var(--sun)}
+.orbit-chart b {margin-left:auto}
+@media(max-width:1000px){
+  .orbit-login>div {margin:auto}
+  .orbit-login {background:var(--sky)!important}
+  .orbit-stats {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:760px){
+  .site-landing>.bg-grid-blueprint {padding:32px 0 0!important}
+  .site-hero-grid {grid-template-columns:1fr!important;text-align:center}
+  .site-hero-grid>div:first-child {align-items:center}
+  .site-hero-grid h1 {font-size:clamp(33px,8.5vw,48px)!important}
+  .orbit-flight {position:relative;inset:auto;width:112%!important;margin:-12px -6% 0;aspect-ratio:1.5}
+  .site-hero-bullets {text-align:left}
+  .site-landing .orbit-facts>.container {grid-template-columns:1fr 1fr!important;gap:18px!important}
+  .orbit-missions .card-site:before {margin:-18px -18px 0}
+  .site-landing>section {padding-block:38px!important}
+}
+@keyframes lift {from{translate:0 26px;opacity:.35}to{translate:0;opacity:1}}
+@keyframes fly {50%{translate:0 -10px}}
+@keyframes trace {from{stroke-dasharray:0 100}}
+@media(prefers-reduced-motion:no-preference){
+ .orbit-flight {animation:fly 6s ease-in-out infinite}
+ .orbit-chart circle+circle {animation:trace 1.1s ease-out}
+ .site-hero-grid>div:first-child,.orbit-stats .card-crm {animation:lift .6s ease-out}
+ @supports (animation-timeline:view()){
+   .site-landing>section:not(:first-child)>.container {animation:lift linear both;animation-timeline:view();animation-range:entry 0% entry 24%}
+ }
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.site-landing *, .crm-shell * {animation:none!important;transition:none!important}}
+.site-landing {--orbit-panel:#131a47}
+.site-landing :is(#portal-preview,.hero-visual-card,#lead-form) {--orbit-panel:white}
+.site-hero-bullets {background:#0b0f39cc!important;border:1px solid #ffffff3b!important;padding:14px!important}
+.site-landing #lead-form {--color-text:#111b43;--color-text-muted:#445076;--color-border:#dfe3f2;color:#111b43}
+.site-landing #lead-form h2 {color:#121947}
+#portal-preview>.container>div:first-child p {color:#c6ceed!important}
+.site-landing [data-course-card-age] {color:#b4edff!important}
+.site-landing [data-course-card]:not([style*="background-image"]){background-image:linear-gradient(180deg,#0b0e32a6,#0b0e32 65%),url(/images/missions.webp);background-size:100% 100%,300% auto;background-position:0 0,left 40%}
+.site-landing [data-course-card]:nth-child(3n+2):not([style*="background-image"]){background-position:0 0,center 40%}
+.site-landing [data-course-card]:nth-child(3n):not([style*="background-image"]){background-position:0 0,right 40%}
+.site-landing #courses>.container>div:last-child {grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))!important}
+body:has(.site-landing) footer {background:#040522!important}
+.orbit-bars {flex:1;display:grid;gap:22px;font-size:13px;border-left:1px solid #ffffff33;padding:6px 3% 6px 5%}
+.orbit-bars b {float:right}
+.orbit-bars div>div {margin-top:9px;height:9px;background:#ffffff25;border-radius:20px;overflow:hidden}
+.orbit-bars i {display:block;background:linear-gradient(90deg,#7264ff,#45edff);height:100%;border-radius:20px;transform-origin:left}
+.orbit-bars>div+div i {background:linear-gradient(90deg,#ff729c,#ffdb3a)}
+@media(prefers-reduced-motion:no-preference){.orbit-bars i{animation:expand-orbit .9s ease-out}}
+@keyframes expand-orbit {from{transform:scaleX(0)}}
+@media(max-width:1050px){.orbit-chart{flex-wrap:wrap}.orbit-bars{flex-basis:100%;border:none;padding:0}}
+@media(max-width:760px){
+  .site-landing .site-hero-bullets {display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;padding:10px!important}
+  .site-hero-bullets>div {font-size:11px!important}
+  .site-hero-grid p {font-size:15px!important}
+  .site-hero-grid>div:first-child {gap:14px!important}
+}
+.orbit-header .logo-container:has(.logo-img[src*="favicon.svg"]) {width:44px!important;flex-basis:44px!important}
+#schedule select.form-input {background:#080e34!important;color:white!important;border-color:#485280!important}
+#lead-form .form-input {background:white!important;color:#161d41!important}
+.orbit-header .desktop-actions {font-size:14px}
+.site-landing .orbit-flight {background-size:contain}
+@media(max-width:760px){
+  .site-landing .site-hero-grid .site-hero-bullets[style] {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .site-landing .site-hero-bullets>div {min-height:0!important}
+}

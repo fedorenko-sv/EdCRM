@@ -112,7 +112,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div style={{
+    <div className="orbit-login" style={{
       minHeight: "100vh",
       display: "flex",
       alignItems: "center",

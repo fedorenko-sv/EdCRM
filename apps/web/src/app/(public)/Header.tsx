@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Phone, Menu, X } from "lucide-react";
+import { Phone, Menu, X, Orbit, CalendarDays, GraduationCap, MapPin, Wallet, Rocket } from "lucide-react";
 import { Button } from "@robotics-crm/ui";
 import { getMediaUrl } from "@/shared/utils/media";
 import type { PublicNavLink } from "@/shared/utils/public-navigation";
@@ -32,7 +32,7 @@ export default function Header({
 
   return (
     <>
-      <header style={{
+      <header className="orbit-header" style={{
         position: "sticky",
         top: 0,
         zIndex: 50,
@@ -61,7 +61,7 @@ export default function Header({
               </div>
             ) : null}
             
-            {(logoDisplay === "sign" || !brandLogo || logoError) ? (
+            {(logoDisplay === "sign" || !brandLogo || logoError || brandLogo === "/favicon.svg") ? (
               <span style={{
                 fontWeight: 900,
                 fontSize: "1.4rem",
@@ -89,6 +89,7 @@ export default function Header({
           }} className="desktop-nav">
             {headerLinks.map((link) => (
               <Link key={link.id || link.href} href={link.href} style={{ transition: "color 0.2s" }} className="nav-link">
+                {React.createElement(({courses: Rocket, prices: Wallet, schedule: CalendarDays, teachers: GraduationCap, contacts: MapPin} as Record<string, typeof Orbit>)[link.id || ""] || Orbit, {size: 19, "aria-hidden":true})}
                 {link.title}
               </Link>
             ))}
@@ -108,6 +109,7 @@ export default function Header({
               <Phone size={16} style={{ color: "var(--color-accent)" }} />
               <span>{phone}</span>
             </a>
+            <Link className="orbit-login-link" href="/login">Войти</Link>
             <Link href="/#lead-form">
               <Button variant="primary-site" style={{ 
                 height: "44px", 

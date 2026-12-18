@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Geologica } from "next/font/google";
 import "./globals.css";
+import "./orbit.css";
 import { getPublicSiteConfig } from "@/shared/config/public-site";
 import { buildPublicMetadata, DEFAULT_HOME_DESCRIPTION, DEFAULT_HOME_TITLE } from "@/shared/seo/public-metadata";
 

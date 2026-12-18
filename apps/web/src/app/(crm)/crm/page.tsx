@@ -149,7 +149,7 @@ export default function CrmDashboard() {
       </div>
 
       {/* Stats Grid */}
-      <div style={{
+      <div className="orbit-stats" style={{
         display: "grid",
         gridTemplateColumns: "repeat(4, 1fr)",
         gap: "24px"
@@ -197,6 +197,29 @@ export default function CrmDashboard() {
         </div>
       </section>
 
+      <section className="orbit-chart card-crm" aria-label="Распределение активных учеников">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="48" stroke={statsData.activeStudentsCount ? "#ffcc44" : "#404976"} />
+          {statsData.activeStudentsCount > 0 && <circle cx="60" cy="60" r="48" stroke="#52e2f8" pathLength="100"
+            strokeDasharray={`${100 * Math.max(0, 1 - statsData.withoutGroup / statsData.activeStudentsCount)} 100`} transform="rotate(-90 60 60)" />}
+          <text x="60" y="67" textAnchor="middle">{statsData.activeStudentsCount}</text>
+        </svg>
+        <div><h3>Активные ученики</h3>
+          <p>В группах <b>{Math.max(0, statsData.activeStudentsCount - statsData.withoutGroup)}</b></p>
+          <p>Без группы <b>{statsData.withoutGroup}</b></p>
+        </div>
+        <div className="orbit-bars">
+          {[
+            {label:"Места в группах", value:statsData.enrolledCount, total:statsData.totalCapacity},
+            {label:"Проведено · без отмен и переносов", value:statsData.todayCompleted, total:statsData.todayCompleted + statsData.todayRemaining}
+          ].map(({label,value,total}) => (
+            <div key={label}>
+              <span>{label}</span><b>{value} / {total}</b>
+              <div><i style={{width: total ? Math.min(100, value / total * 100) + "%" : "0%"}} /></div>
+            </div>
+          ))}
+        </div>
+      </section>
       {/* Сегодня требует внимания */}
       <div className="card-crm" style={{ 
         background: "var(--color-warning-soft)", 
