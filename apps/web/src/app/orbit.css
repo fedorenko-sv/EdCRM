@@ -252,3 +252,6 @@ body:has(.site-landing) footer {background:#040522!important}
 
 .lab-deck .lab-stage > div:has(button):hover {background:transparent;box-shadow:none}
 .lab-deck .lab-stage button[data-assembly-state] > span {display:none!important}
+
+#prices .badge-blue {color:#93efff;background:#153963}
+#teachers {--edcrm-pink:#ff91ce}
