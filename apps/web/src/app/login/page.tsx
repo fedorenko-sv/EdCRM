@@ -89,19 +89,7 @@ export default function LoginPage() {
       } else if (isGuardian) {
         window.location.href = "/parent";
       } else {
-        // Fallback email checks in case membership or guardian link is not found
-        const emailLower = email.toLowerCase();
-        if (emailLower.startsWith("admin")) {
-          window.location.href = "/crm";
-        } else if (emailLower.startsWith("teacher")) {
-          window.location.href = "/teacher";
-        } else if (emailLower.startsWith("student")) {
-          window.location.href = "/student";
-        } else if (emailLower.startsWith("parent")) {
-          window.location.href = "/parent";
-        } else {
-          window.location.href = "/crm";
-        }
+        setErrorMsg("Не удалось определить роль. Проверьте доступ у администратора или войдите под другой учётной записью.");
       }
     } catch (err: any) {
       console.error(err);

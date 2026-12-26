@@ -134,8 +134,8 @@ export async function middleware(request: NextRequest) {
         } else if (isGuardian) {
           return NextResponse.redirect(new URL("/parent", request.url));
         } else {
-          // Fallback
-          return NextResponse.redirect(new URL("/crm", request.url));
+          // An authenticated session without a resolved role must not bounce back to /crm.
+          return response;
         }
       }
 
